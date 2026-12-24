@@ -50,6 +50,7 @@ SC_FILA   = script_con('// Idiomas en fila.')      # arma los botones ES EN PT I
 SC_I18N   = script_con('window.CIFRA_SET_IDIOMA = aplicar;')
 
 # el id del formulario se vuelve configurable, asi en GA4 se ve de que pagina vino el lead
+assert SC_FORM.count("'contacto_landing'") == 3
 SC_FORM = SC_FORM.replace("'contacto_landing'", "(window.CIFRA_FORM_ID || 'contacto_landing')")
 # el reveal mira selectores del sitio; las landings reusan .sec-head/.serv/.fase y suman el FAQ
 SC_REVEAL = SC_REVEAL.replace(".contacto-grid > div'", ".contacto-grid > div, .faq-item'")
@@ -358,26 +359,36 @@ def pagina(p):
 <p class="contacto-directo" data-i18n-first="cont.dir">{E('comun.cont.dir')}<a href="mailto:cifra@cifragrowth.com">cifra@cifragrowth.com</a> <span class="par"><span class="sep" aria-hidden="true">·</span><a class="wa-link" href="#contacto" data-wa rel="noopener" target="_blank">WhatsApp</a></span> <span class="par"><span class="sep" aria-hidden="true">·</span><a href="https://instagram.com/cifra.growth" rel="noopener" target="_blank">@cifra.growth</a></span></p>
 </div>
 <div class="contacto-card">
-<form id="contact-form">
+<form id="contact-form" novalidate="">
 <input name="access_key" type="hidden" value="e37f3d19-0ae0-4b16-9eec-3ea2982ef1eb"/>
 <input name="subject" type="hidden" value="{p["asunto"]}"/>
 <input name="Página" type="hidden" value="{p["servicio"]}"/>
 <input autocomplete="off" name="botcheck" style="display:none" tabindex="-1" type="checkbox"/>
-<div><label data-i18n="form.nombre" for="f-nombre">{E('comun.form.nombre')}</label><input autocomplete="name" data-i18n-ph="form.ph1" id="f-nombre" name="Nombre" placeholder="{E('comun.form.ph1')}" required="" type="text"/></div>
-<div><label data-i18n="form.tel" for="f-tel">{E('comun.form.tel')}</label><input autocomplete="tel" data-i18n-ph="form.phtel" id="f-tel" inputmode="tel" name="WhatsApp" placeholder="{E('comun.form.phtel')}" required="" type="tel"/></div>
-<div><label data-i18n="form.inv" for="f-inv">{E('comun.form.inv')}</label><select id="f-inv" name="Inversión mensual" required="">
-<option data-i18n="form.inv0" disabled="" selected="" value="">{E('comun.form.inv0')}</option>
-<option data-i18n="form.inv1" value="Todavía no invierto">{E('comun.form.inv1')}</option>
-<option data-i18n="form.inv2" value="Menos de US$ 300">{E('comun.form.inv2')}</option>
-<option data-i18n="form.inv3" value="De US$ 300 a 1.000">{E('comun.form.inv3')}</option>
-<option data-i18n="form.inv4" value="Más de US$ 1.000">{E('comun.form.inv4')}</option>
-</select></div>
-<div><label for="f-email"><span data-i18n="form.email">{E('comun.form.email')}</span> <span class="opc" data-i18n="form.opc">{E('comun.form.opc')}</span></label><input autocomplete="email" data-i18n-ph="form.ph3" id="f-email" name="Email" placeholder="{E('comun.form.ph3')}" type="email"/></div>
-<div><label for="f-web"><span data-i18n="form.web">{E('comun.form.web')}</span> <span class="opc" data-i18n="form.opc">{E('comun.form.opc')}</span></label><input autocapitalize="none" data-i18n-ph="form.phweb" id="f-web" name="Web o Instagram" placeholder="{E('comun.form.phweb')}" type="text"/></div>
-<div><label for="f-desafio"><span data-i18n="form.desafio">{E('form.desafio')}</span> <span class="opc" data-i18n="form.opc">{E('comun.form.opc')}</span></label><textarea data-i18n-ph="form.ph4" id="f-desafio" name="Comentario" placeholder="{E('form.ph4')}" rows="3"></textarea></div>
+<div class="form-cab"><h3 data-i18n="form.tit">{E('comun.form.tit')}</h3><p data-i18n="form.sub">{E('comun.form.sub')}</p></div>
+<div><label data-i18n="form.nombre" for="f-nombre">{E('comun.form.nombre')}</label><input aria-describedby="e-nombre" autocomplete="name" data-i18n-ph="form.ph1" id="f-nombre" name="Nombre" placeholder="{E('comun.form.ph1')}" required="" type="text"/><p class="f-err" id="e-nombre"></p></div>
+<div><label data-i18n="form.tel" for="f-tel">{E('comun.form.tel')}</label><input aria-describedby="e-tel" autocomplete="tel" data-i18n-ph="form.phtel" id="f-tel" inputmode="tel" name="WhatsApp" placeholder="{E('comun.form.phtel')}" required="" type="tel"/><p class="f-err" id="e-tel"></p></div>
+<fieldset aria-describedby="e-inv" id="f-inv"><legend data-i18n="form.inv">{E('comun.form.inv')}</legend>
+<div class="opciones">
+<label><input name="Inversión mensual" required="" type="radio" value="Todavía no invierto"/><span data-i18n="form.inv1">{E('comun.form.inv1')}</span></label>
+<label><input name="Inversión mensual" type="radio" value="Menos de US$ 300"/><span data-i18n="form.inv2">{E('comun.form.inv2')}</span></label>
+<label><input name="Inversión mensual" type="radio" value="De US$ 300 a 1.000"/><span data-i18n="form.inv3">{E('comun.form.inv3')}</span></label>
+<label><input name="Inversión mensual" type="radio" value="Más de US$ 1.000"/><span data-i18n="form.inv4">{E('comun.form.inv4')}</span></label>
+</div><p class="f-err" id="e-inv"></p></fieldset>
+<details class="form-mas" id="f-mas"><summary data-i18n="form.mas">{E('comun.form.mas')}</summary>
+<div><label data-i18n="form.web" for="f-web">{E('comun.form.web')}</label><input autocapitalize="none" data-i18n-ph="form.phweb" id="f-web" name="Web o Instagram" placeholder="{E('comun.form.phweb')}" type="text"/></div>
+<div><label data-i18n="form.email" for="f-email">{E('comun.form.email')}</label><input aria-describedby="e-email" autocomplete="email" data-i18n-ph="form.ph3" id="f-email" name="Email" placeholder="{E('comun.form.ph3')}" type="email"/><p class="f-err" id="e-email"></p></div>
+<div><label data-i18n="form.desafio" for="f-desafio">{E('form.desafio')}</label><textarea data-i18n-ph="form.ph4" id="f-desafio" name="Comentario" placeholder="{E('form.ph4')}" rows="3"></textarea></div>
+</details>
 <button class="btn btn-primary" data-i18n="form.btn" style="border:none;cursor:pointer;justify-content:center" type="submit">{E('comun.form.btn')}</button>
 <div aria-live="polite" class="form-note" id="form-status" role="status"></div>
+<p class="form-priv"><span data-i18n="form.priv">{E('comun.form.priv')}</span> <a data-i18n="form.priv2" href="/privacidad">{E('comun.form.priv2')}</a></p>
 </form>
+<div class="form-ok" hidden="" id="form-ok" tabindex="-1">
+<span aria-hidden="true" class="tilde">✓</span>
+<h3 id="form-ok-t"></h3>
+<p data-i18n="form.ok2">{E('comun.form.ok2')}</p>
+<a class="btn btn-ghost" data-i18n="form.okwa" data-wa href="#contacto" rel="noopener" target="_blank">{E('comun.form.okwa')}</a>
+</div>
 </div>
 </div>
 </section>
