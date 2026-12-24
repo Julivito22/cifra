@@ -39,7 +39,7 @@ ES = {
 "comun.foot.serv": "Servicios",
 "comun.foot.cont": "Contacto",
 "comun.foot.priv": "Privacidad",
-"comun.foot.desc": "Estrategia, adquisición y analítica para construir crecimiento medible.",
+"comun.foot.desc": "Agencia de growth marketing en Buenos Aires, Argentina. Estrategia, adquisición y analítica para construir crecimiento medible.",
 "comun.foot.rights": "Todos los derechos reservados.",
 "comun.aria.inicio": "Cifra — ir al inicio",
 "comun.aria.idioma": "Elegir idioma",
@@ -48,10 +48,10 @@ ES = {
 "comun.mail.copiado": "Copiamos el mail: cifra@cifragrowth.com",
 
 # ---------------- Google Ads ----------------
-"ga.meta.title": "Agencia de Google Ads en Buenos Aires — Cifra",
-"ga.meta.desc": "Gestionamos tus campañas de Google Ads con la medición conectada: Búsqueda, Shopping, YouTube y Performance Max, medidas hasta la venta. Análisis inicial sin cargo.",
-"ga.hero.h1": "Google Ads que se mide hasta la venta",
-"ga.hero.sub": "Armamos y operamos la cuenta completa: campañas, etiquetado y el tablero donde después se mira el resultado. El objetivo no es el clic barato, es saber qué búsqueda te trae clientes.",
+"ga.meta.title": "Agencia de Google Ads en Buenos Aires — Cifra Growth",
+"ga.meta.desc": "Gestionamos tus campañas de Google Ads y medimos qué consultas terminan en venta. Búsqueda, Shopping, YouTube y Performance Max. Análisis inicial sin cargo.",
+"ga.hero.h1": "Google Ads para saber qué consultas terminan en venta",
+"ga.hero.sub": "Armamos y operamos la cuenta completa: campañas, etiquetado y el tablero donde después se mira el resultado. El objetivo no es el clic barato, es saber qué búsqueda te trae clientes. Para eso medimos cada consulta y vos nos confirmás cuáles cerraron.",
 "ga.inc.h2": "Todo lo que hace falta para que la cuenta rinda.",
 "ga.inc.p": "No se cobra por armar campañas: se cobra por operarlas con criterio y poder mostrar qué pasó con cada peso.",
 "ga.inc1.t": "Análisis de la cuenta",
@@ -95,7 +95,7 @@ ES = {
 "ga.nope1.t": "Permanencia",
 "ga.nope1.d": "Si no te sirve, te vas. La cuenta y los datos son tuyos, siempre.",
 "ga.nope2.t": "Métricas decorativas",
-"ga.nope2.d": "Impresiones y alcance no pagan sueldos. Los reportes arrancan por costo por cliente.",
+"ga.nope2.d": "Impresiones y alcance no pagan sueldos. Los reportes arrancan por costo por consulta y, cuando nos pasás tus ventas, por costo por cliente.",
 "ga.nope3.t": "Un pasante manejando tu cuenta",
 "ga.nope3.d": "Somos dos y trabajás con nosotros. No hay capas intermedias.",
 "ga.nope4.t": "Promesas de posición número uno",
@@ -116,10 +116,10 @@ ES = {
 "ga.form.ph4": "Por ejemplo: invierto y llegan consultas, pero no sé cuáles terminan en venta",
 
 # ---------------- Meta Ads ----------------
-"ma.meta.title": "Agencia de Meta Ads (Facebook e Instagram) — Cifra",
-"ma.meta.desc": "Campañas de Facebook e Instagram con el píxel y la API de conversiones bien puestos, creatividades que se prueban y medición hasta la venta. Análisis sin cargo.",
+"ma.meta.title": "Agencia de Meta Ads en Buenos Aires — Cifra Growth",
+"ma.meta.desc": "Campañas de Facebook e Instagram con creatividades que se prueban y medición de qué consultas terminan en venta. Análisis inicial sin cargo.",
 "ma.hero.h1": "Meta Ads que no se queda en el clic",
-"ma.hero.sub": "Facebook e Instagram para generar demanda, con la medición armada para distinguir el formulario que llena cualquiera del contacto que termina comprando.",
+"ma.hero.sub": "Facebook e Instagram para generar demanda, con la medición armada para distinguir el formulario que llena cualquiera del contacto que termina comprando, con las ventas que vos nos confirmás.",
 "ma.inc.h2": "Creatividad y medición, que es lo que mueve la aguja.",
 "ma.inc.p": "En Meta la segmentación la resuelve el algoritmo. Lo que sigue decidiendo el resultado es qué le mostrás a la gente y qué datos le devolvés a la plataforma.",
 "ma.inc1.t": "Análisis de la cuenta",
@@ -163,7 +163,7 @@ ES = {
 "ma.nope1.t": "Permanencia",
 "ma.nope1.d": "Si no te sirve, te vas. La cuenta, el píxel y los públicos son tuyos, siempre.",
 "ma.nope2.t": "Métricas decorativas",
-"ma.nope2.d": "Likes y alcance no pagan sueldos. Los reportes arrancan por costo por cliente.",
+"ma.nope2.d": "Likes y alcance no pagan sueldos. Los reportes arrancan por costo por consulta y, cuando nos pasás tus ventas, por costo por cliente.",
 "ma.nope3.t": "Un pasante manejando tu cuenta",
 "ma.nope3.d": "Somos dos y trabajás con nosotros. No hay capas intermedias.",
 "ma.nope4.t": "Publicar un anuncio y esperar",
@@ -186,6 +186,6 @@ ES = {
 
 if __name__ == '__main__':
     import json, os
-    os.makedirs('i18n', exist_ok=True)
-    json.dump(ES, open('i18n/es.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+    i18n = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'i18n')
+    json.dump(ES, open(os.path.join(i18n, 'es.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
     print(len(ES), 'claves')

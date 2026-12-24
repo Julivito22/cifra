@@ -8,14 +8,17 @@
 # claves. Prefijos: comun.* va en las dos paginas, ga.* Google Ads, ma.* Meta Ads.
 import re, os, json, datetime
 
+AQUI = os.path.dirname(os.path.abspath(__file__))   # _fuente/
+RAIZ = os.path.dirname(AQUI)                         # la carpeta que se publica
+
 IDIOMAS = ['es', 'en', 'pt', 'it', 'fr']
-TXT = {l: json.load(open('i18n/%s.json' % l, encoding='utf-8')) for l in IDIOMAS}
+TXT = {l: json.load(open(os.path.join(AQUI, 'i18n', l + '.json'), encoding='utf-8')) for l in IDIOMAS}
 for l in IDIOMAS[1:]:
     faltan = set(TXT['es']) - set(TXT[l])
     if faltan:
         raise SystemExit('a %s le faltan %d claves: %s' % (l, len(faltan), sorted(faltan)[:5]))
 
-SRC = 'index.html'
+SRC = os.path.join(RAIZ, 'index.html')
 s = open(SRC, encoding='utf-8').read()
 
 
@@ -168,11 +171,12 @@ def pagina(p):
       "serviceType": p['servicio'],
       "url": "https://cifragrowth.com/%s/" % p['slug'],
       "areaServed": {"@type": "Country", "name": "Argentina"},
-      "provider": {"@type": "ProfessionalService", "name": "Cifra",
+      "provider": {"@type": "ProfessionalService", "name": "Cifra Growth",
                    "url": "https://cifragrowth.com/",
                    "email": "cifra@cifragrowth.com",
                    "address": {"@type": "PostalAddress", "addressLocality": "Buenos Aires",
-                               "addressCountry": "AR"}},
+                               "addressCountry": "AR"},
+                   "@id": "https://cifragrowth.com/#cifra"},
       "description": E('meta.desc')
     }
     faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
@@ -184,12 +188,6 @@ def pagina(p):
     dic = json.dumps(dic_pagina(pref), ensure_ascii=False, sort_keys=True)
     motor = re.sub(r'var DIC = \{.*?\};', 'var DIC = %s;' % dic.replace('\\', '\\\\'), SC_I18N, count=1, flags=re.S)
     assert dic[:40] in motor, 'no se pudo inyectar el diccionario'
-
-    # alternativas por idioma: misma URL con ?lang=
-    alternos = '\n'.join(
-        '<link rel="alternate" hreflang="%s" href="https://cifragrowth.com/%s/%s"/>' % (
-            l, p['slug'], '' if l == 'es' else '?lang=' + l) for l in IDIOMAS) + \
-        '\n<link rel="alternate" hreflang="x-default" href="https://cifragrowth.com/%s/"/>' % p['slug']
 
     return f'''<!DOCTYPE html>
 <html lang="es">
@@ -204,12 +202,11 @@ def pagina(p):
 <title>{E('meta.title')}</title>
 <meta content="{E('meta.desc')}" name="description"/>
 <link href="https://cifragrowth.com/{p["slug"]}/" rel="canonical"/>
-{alternos}
 <meta content="index, follow, max-image-preview:large" name="robots"/>
 <meta content="#FAF8F4" media="(prefers-color-scheme: light)" name="theme-color"/>
 <meta content="#17140F" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <meta content="website" property="og:type"/>
-<meta content="Cifra" property="og:site_name"/>
+<meta content="Cifra Growth" property="og:site_name"/>
 <meta content="es_AR" property="og:locale"/>
 <meta content="https://cifragrowth.com/{p["slug"]}/" property="og:url"/>
 <meta content="{p["og_title"]}" property="og:title"/>
@@ -223,8 +220,12 @@ def pagina(p):
 <meta content="{p["og_title"]}" name="twitter:title"/>
 <meta content="{E('meta.desc')}" name="twitter:description"/>
 <meta content="https://cifragrowth.com/og-cifra.jpg" name="twitter:image"/>
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, indent=1)}</script>
-<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False, indent=1)}</script>
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=2)}
+</script>
+<script type="application/ld+json">
+{json.dumps(faq_ld, ensure_ascii=False, indent=2)}
+</script>
 <link rel="icon" href="/icon-32.png" sizes="32x32"/>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
 {FUENTES}
@@ -395,16 +396,16 @@ PAGINAS = [
   'servicio': 'Google Ads', 'form_id': 'lp_google_ads',
   'asunto': 'Consulta de Google Ads desde cifragrowth.com',
   'otra_slug': 'meta-ads', 'otra_nombre': 'Meta Ads',
-  'og_title': 'Cifra — Agencia de Google Ads'},
+  'og_title': 'Cifra Growth — Agencia de Google Ads'},
  {'pref': 'ma', 'slug': 'meta-ads', 'logo': 'meta-ads', 'marca': '#0866FF',
   'servicio': 'Meta Ads', 'form_id': 'lp_meta_ads',
   'asunto': 'Consulta de Meta Ads desde cifragrowth.com',
   'otra_slug': 'google-ads', 'otra_nombre': 'Google Ads',
-  'og_title': 'Cifra — Agencia de Meta Ads'},
+  'og_title': 'Cifra Growth — Agencia de Meta Ads'},
 ]
 
 for p in PAGINAS:
-    os.makedirs(p['slug'], exist_ok=True)
-    out = p['slug'] + '/index.html'
+    os.makedirs(os.path.join(RAIZ, p['slug']), exist_ok=True)
+    out = os.path.join(RAIZ, p['slug'], 'index.html')
     open(out, 'w', encoding='utf-8').write(pagina(p))
     print(out, os.path.getsize(out) // 1024, 'KB')
