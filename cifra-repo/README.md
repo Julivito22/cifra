@@ -41,7 +41,7 @@ Cinco: español (por defecto), inglés, portugués de Brasil, italiano y francé
 ```
 cd _fuente
 python3 lp_es.py        # exporta los textos en español a i18n/es.json
-python3 build_lp.py     # genera las dos landings (necesita index.html en la carpeta de arriba)
+python3 build_lp.py     # genera las dos landings (lee index.html de la carpeta de arriba)
 ```
 
 - `_fuente/lp_es.py` — los textos en español. **Es la fuente**: acá se cambia el copy.
@@ -60,7 +60,7 @@ python3 -m http.server 8899 --bind 127.0.0.1
 
 ## Medición
 
-- Google Ads: `AW-18430783545`
+- Google Ads: `AW-18430783545`. Dos conversiones: el envío del formulario (principal, `ADS_LABEL`) y el clic a WhatsApp (secundaria, `ADS_LABEL_WA`)
 - GA4: `G-KL5ER8QJXX`
 - GTM: `GTM-MCB5B5JF` (instalado pero vacío — si algún día se le cargan etiquetas, hay que borrar las de `gtag` del HTML o las conversiones se cuentan dos veces)
 - Formulario: Web3Forms. Cada landing manda su propio `form_id` (`lp_google_ads`, `lp_meta_ads`), así en GA4 se ve qué página convierte mejor.

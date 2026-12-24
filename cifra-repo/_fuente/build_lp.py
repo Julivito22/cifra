@@ -79,6 +79,13 @@ CSS_LP = '''
 @media(max-width:680px){.lp-serv-grid{grid-template-columns:minmax(0,1fr)}}
 .lp-serv-grid .serv{padding:28px}
 .lp-serv-grid .serv h3{font-size:19px}
+/* caso */
+.lp-caso{padding-top:0}
+.lp-caso .exp-card{padding:34px 36px 30px}
+.lp-caso .exp-card::before{content:none}
+.lp-caso h2{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(23px,2.7vw,32px);line-height:1.2;margin:0;max-width:30ch}
+.lp-caso .detail{font-size:15.5px;max-width:68ch}
+@media(max-width:680px){.lp-caso .exp-card{padding:26px 22px 24px}}
 /* lo que no hacemos */
 .nope{background:color-mix(in srgb, var(--papel-raised) 88%, transparent);border:1px solid var(--line);
   border-radius:var(--r-lg);padding:38px 40px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
@@ -163,6 +170,22 @@ def pagina(p):
         '<details class="faq-item"><summary %s>%s</summary><p %s>%s</p></details>' % (
             i18n('faq%d.q' % n), E('faq%d.q' % n), i18n('faq%d.a' % n), E('faq%d.a' % n))
         for n in range(1, 7))
+
+    # caso real, solo en la pagina que tenga uno (claves <prefijo>.caso.*)
+    caso = ''
+    if pref + '.caso.h' in TXT['es']:
+        caso = f'''
+<section class="lp-caso" id="caso">
+<div class="inner">
+<div class="exp-card">
+<div class="exp-tag" data-i18n="caso.tag">{E('caso.tag')}</div>
+<h2 data-i18n="caso.h">{E('caso.h')}</h2>
+<div class="detail" data-i18n="caso.d">{E('caso.d')}</div>
+<div class="foco" data-i18n="caso.f">{E('caso.f')}</div>
+</div>
+</div>
+</section>
+'''
 
     ld = {
       "@context": "https://schema.org",
@@ -267,14 +290,14 @@ def pagina(p):
 <a class="btn btn-primary" data-i18n="hero.cta1" href="#contacto">{E('comun.hero.cta1')}</a>
 <a class="btn btn-hero-ghost" data-i18n="hero.cta2" href="#incluye">{E('comun.hero.cta2')}</a>
 </div>
+<div class="hero__oferta"><p data-i18n="hero.of1">{E('comun.hero.of1')}</p><p data-i18n="hero.of2">{E('comun.hero.of2')}</p></div>
 <ul class="lp-trust">
-<li data-i18n="hero.t1">{E('comun.hero.t1')}</li>
 <li data-i18n="hero.t2">{E('comun.hero.t2')}</li>
 <li data-i18n="hero.t3">{E('comun.hero.t3')}</li>
 </ul>
 </div>
 </section>
-
+{caso}
 <section id="incluye">
 <div class="inner">
 <div class="sec-head">
@@ -340,12 +363,20 @@ def pagina(p):
 <input name="subject" type="hidden" value="{p["asunto"]}"/>
 <input name="Página" type="hidden" value="{p["servicio"]}"/>
 <input autocomplete="off" name="botcheck" style="display:none" tabindex="-1" type="checkbox"/>
-<div><label data-i18n="form.nombre" for="f-nombre">{E('comun.form.nombre')}</label><input data-i18n-ph="form.ph1" id="f-nombre" name="Nombre" placeholder="{E('comun.form.ph1')}" required="" type="text"/></div>
-<div><label data-i18n="form.empresa" for="f-empresa">{E('comun.form.empresa')}</label><input data-i18n-ph="form.ph2" id="f-empresa" name="Empresa" placeholder="{E('comun.form.ph2')}" type="text"/></div>
-<div><label data-i18n="form.email" for="f-email">{E('comun.form.email')}</label><input data-i18n-ph="form.ph3" id="f-email" name="Email" placeholder="{E('comun.form.ph3')}" required="" type="email"/></div>
-<div><label data-i18n="form.desafio" for="f-desafio">{E('form.desafio')}</label><textarea data-i18n-ph="form.ph4" id="f-desafio" name="Principal desafío" placeholder="{E('form.ph4')}" rows="3"></textarea></div>
+<div><label data-i18n="form.nombre" for="f-nombre">{E('comun.form.nombre')}</label><input autocomplete="name" data-i18n-ph="form.ph1" id="f-nombre" name="Nombre" placeholder="{E('comun.form.ph1')}" required="" type="text"/></div>
+<div><label data-i18n="form.tel" for="f-tel">{E('comun.form.tel')}</label><input autocomplete="tel" data-i18n-ph="form.phtel" id="f-tel" inputmode="tel" name="WhatsApp" placeholder="{E('comun.form.phtel')}" required="" type="tel"/></div>
+<div><label data-i18n="form.inv" for="f-inv">{E('comun.form.inv')}</label><select id="f-inv" name="Inversión mensual" required="">
+<option data-i18n="form.inv0" disabled="" selected="" value="">{E('comun.form.inv0')}</option>
+<option data-i18n="form.inv1" value="Todavía no invierto">{E('comun.form.inv1')}</option>
+<option data-i18n="form.inv2" value="Menos de US$ 300">{E('comun.form.inv2')}</option>
+<option data-i18n="form.inv3" value="De US$ 300 a 1.000">{E('comun.form.inv3')}</option>
+<option data-i18n="form.inv4" value="Más de US$ 1.000">{E('comun.form.inv4')}</option>
+</select></div>
+<div><label for="f-email"><span data-i18n="form.email">{E('comun.form.email')}</span> <span class="opc" data-i18n="form.opc">{E('comun.form.opc')}</span></label><input autocomplete="email" data-i18n-ph="form.ph3" id="f-email" name="Email" placeholder="{E('comun.form.ph3')}" type="email"/></div>
+<div><label for="f-web"><span data-i18n="form.web">{E('comun.form.web')}</span> <span class="opc" data-i18n="form.opc">{E('comun.form.opc')}</span></label><input autocapitalize="none" data-i18n-ph="form.phweb" id="f-web" name="Web o Instagram" placeholder="{E('comun.form.phweb')}" type="text"/></div>
+<div><label for="f-desafio"><span data-i18n="form.desafio">{E('form.desafio')}</span> <span class="opc" data-i18n="form.opc">{E('comun.form.opc')}</span></label><textarea data-i18n-ph="form.ph4" id="f-desafio" name="Comentario" placeholder="{E('form.ph4')}" rows="3"></textarea></div>
 <button class="btn btn-primary" data-i18n="form.btn" style="border:none;cursor:pointer;justify-content:center" type="submit">{E('comun.form.btn')}</button>
-<div class="form-note" id="form-status"></div>
+<div aria-live="polite" class="form-note" id="form-status" role="status"></div>
 </form>
 </div>
 </div>
