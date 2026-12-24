@@ -362,17 +362,17 @@ def pagina(p):
 <form id="contact-form" novalidate="">
 <input name="access_key" type="hidden" value="e37f3d19-0ae0-4b16-9eec-3ea2982ef1eb"/>
 <input name="subject" type="hidden" value="{p["asunto"]}"/>
-<input name="Página" type="hidden" value="{p["servicio"]}"/>
+<input name="Pagina" type="hidden" value="{p["servicio"]}"/>
 <input autocomplete="off" name="botcheck" style="display:none" tabindex="-1" type="checkbox"/>
 <div class="form-cab"><h3 data-i18n="form.tit">{E('comun.form.tit')}</h3><p data-i18n="form.sub">{E('comun.form.sub')}</p></div>
 <div><label data-i18n="form.nombre" for="f-nombre">{E('comun.form.nombre')}</label><input aria-describedby="e-nombre" autocomplete="name" data-i18n-ph="form.ph1" id="f-nombre" name="Nombre" placeholder="{E('comun.form.ph1')}" required="" type="text"/><p class="f-err" id="e-nombre"></p></div>
 <div><label data-i18n="form.tel" for="f-tel">{E('comun.form.tel')}</label><input aria-describedby="e-tel" autocomplete="tel" data-i18n-ph="form.phtel" id="f-tel" inputmode="tel" name="WhatsApp" placeholder="{E('comun.form.phtel')}" required="" type="tel"/><p class="f-err" id="e-tel"></p></div>
 <fieldset id="f-inv" role="radiogroup"><legend data-i18n="form.inv">{E('comun.form.inv')}</legend>
 <div class="opciones">
-<label><input aria-describedby="e-inv" name="Inversión mensual" required="" type="radio" value="Todavía no invierto"/><span data-i18n="form.inv1">{E('comun.form.inv1')}</span></label>
-<label><input aria-describedby="e-inv" name="Inversión mensual" type="radio" value="Menos de US$ 300"/><span data-i18n="form.inv2">{E('comun.form.inv2')}</span></label>
-<label><input aria-describedby="e-inv" name="Inversión mensual" type="radio" value="De US$ 300 a 1.000"/><span data-i18n="form.inv3">{E('comun.form.inv3')}</span></label>
-<label><input aria-describedby="e-inv" name="Inversión mensual" type="radio" value="Más de US$ 1.000"/><span data-i18n="form.inv4">{E('comun.form.inv4')}</span></label>
+<label><input aria-describedby="e-inv" name="Inversion mensual" required="" type="radio" value="Todavía no invierto"/><span data-i18n="form.inv1">{E('comun.form.inv1')}</span></label>
+<label><input aria-describedby="e-inv" name="Inversion mensual" type="radio" value="Menos de US$ 300"/><span data-i18n="form.inv2">{E('comun.form.inv2')}</span></label>
+<label><input aria-describedby="e-inv" name="Inversion mensual" type="radio" value="De US$ 300 a 1.000"/><span data-i18n="form.inv3">{E('comun.form.inv3')}</span></label>
+<label><input aria-describedby="e-inv" name="Inversion mensual" type="radio" value="Más de US$ 1.000"/><span data-i18n="form.inv4">{E('comun.form.inv4')}</span></label>
 </div><p class="f-err" id="e-inv"></p></fieldset>
 <details class="form-mas" id="f-mas"><summary data-i18n="form.mas">{E('comun.form.mas')}</summary>
 <div><label data-i18n="form.web" for="f-web">{E('comun.form.web')}</label><input autocapitalize="none" data-i18n-ph="form.phweb" id="f-web" name="Web o Instagram" placeholder="{E('comun.form.phweb')}" type="text"/></div>

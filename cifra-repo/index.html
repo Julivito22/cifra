@@ -1102,10 +1102,10 @@ footer .wm{font-size:clamp(30px,3vw,38px)}
 <div><label data-i18n="form.tel" for="f-tel">WhatsApp</label><input aria-describedby="e-tel" autocomplete="tel" data-i18n-ph="form.phtel" id="f-tel" inputmode="tel" name="WhatsApp" placeholder="Con código de área: 11 5555 5555" required="" type="tel"/><p class="f-err" id="e-tel"></p></div>
 <fieldset id="f-inv" role="radiogroup"><legend data-i18n="form.inv">¿Cuánto invertís por mes en publicidad?</legend>
 <div class="opciones">
-<label><input aria-describedby="e-inv" name="Inversión mensual" required="" type="radio" value="Todavía no invierto"/><span data-i18n="form.inv1">Todavía no invierto</span></label>
-<label><input aria-describedby="e-inv" name="Inversión mensual" type="radio" value="Menos de US$ 300"/><span data-i18n="form.inv2">Menos de US$ 300</span></label>
-<label><input aria-describedby="e-inv" name="Inversión mensual" type="radio" value="De US$ 300 a 1.000"/><span data-i18n="form.inv3">De US$ 300 a 1.000</span></label>
-<label><input aria-describedby="e-inv" name="Inversión mensual" type="radio" value="Más de US$ 1.000"/><span data-i18n="form.inv4">Más de US$ 1.000</span></label>
+<label><input aria-describedby="e-inv" name="Inversion mensual" required="" type="radio" value="Todavía no invierto"/><span data-i18n="form.inv1">Todavía no invierto</span></label>
+<label><input aria-describedby="e-inv" name="Inversion mensual" type="radio" value="Menos de US$ 300"/><span data-i18n="form.inv2">Menos de US$ 300</span></label>
+<label><input aria-describedby="e-inv" name="Inversion mensual" type="radio" value="De US$ 300 a 1.000"/><span data-i18n="form.inv3">De US$ 300 a 1.000</span></label>
+<label><input aria-describedby="e-inv" name="Inversion mensual" type="radio" value="Más de US$ 1.000"/><span data-i18n="form.inv4">Más de US$ 1.000</span></label>
 </div><p class="f-err" id="e-inv"></p></fieldset>
 <details class="form-mas" id="f-mas"><summary data-i18n="form.mas">Sumar más datos (opcional)</summary>
 <div><label data-i18n="form.web" for="f-web">Web o Instagram</label><input autocapitalize="none" data-i18n-ph="form.phweb" id="f-web" name="Web o Instagram" placeholder="tuempresa.com o @tuempresa" type="text"/></div>
@@ -1271,7 +1271,8 @@ footer .wm{font-size:clamp(30px,3vw,38px)}
     data.set('subject', asunto + ' · ' + inversion());
     data.set('Responder por WhatsApp', 'https://wa.me/' + telLead.slice(1));
     data.set('Origen', origen.de);
-    if (origen.campania) data.set('Campaña', origen.campania);
+    // los nombres de campo van sin acentos ni eñe: Web3Forms los muestra mal en el mail
+    if (origen.campania) data.set('Detalle del origen', origen.campania);
     if (origen.clic) data.set('ID de clic de Google', origen.clic);
     btn.disabled = true;
     btn.textContent = TT('form.enviando', 'Enviando...');
