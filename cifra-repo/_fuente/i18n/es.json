@@ -45,7 +45,7 @@
  "comun.form.priv2": "Ver privacidad",
  "comun.form.sub": "Con tres datos alcanza. Te contestamos en el día, de lunes a viernes.",
  "comun.form.tel": "WhatsApp",
- "comun.form.telerr": "Revisá el número: tiene que incluir el código de área.",
+ "comun.form.telerr": "Revisá el número: va con código de área. Si es de otro país, empezá con + y el código del país.",
  "comun.form.tit": "Pedí tu análisis sin cargo",
  "comun.form.web": "Web o Instagram",
  "comun.hero.cta1": "Pedí tu análisis sin cargo ↗",

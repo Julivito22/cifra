@@ -39,7 +39,7 @@ ES = {
 "comun.form.nombre": "Nombre",
 "comun.form.tel": "WhatsApp",
 "comun.form.phtel": "Con código de área: 11 5555 5555",
-"comun.form.telerr": "Revisá el número: tiene que incluir el código de área.",
+"comun.form.telerr": "Revisá el número: va con código de área. Si es de otro país, empezá con + y el código del país.",
 "comun.form.inv": "¿Cuánto invertís por mes en publicidad?",
 "comun.form.inv1": "Todavía no invierto",
 "comun.form.inv2": "Menos de US$ 300",
