@@ -70,7 +70,7 @@ footer{font-size:13.5px;color:var(--suave)}footer a{color:inherit}
 <noscript><p>Este juego necesita JavaScript. Si no podés activarlo, escribinos desde <a href="https://cifragrowth.com/">cifragrowth.com</a>.</p></noscript>
 </div>
 <div id="aviso" class="sr" role="status"></div>
-<footer>A Google le llegan tu visita, los botones que tocás, tu rubro, si invertís, qué resultado te dio, si hubo empate y si entraste con un link personalizado, sin el nombre. Tus cantidades, tu plata y tu correo no. Si abrís WhatsApp, el mensaje lleva tu resultado y lo mandás vos. <a href="https://cifragrowth.com/privacidad.html">Privacidad</a></footer>
+<footer>A las estadísticas de Google les llegan tu visita, los botones que tocás, tu rubro, si invertís, qué resultado te dio, si hubo empate y si entraste con un link personalizado, sin el nombre. Tus cantidades, tu plata y tu correo no. Si abrís WhatsApp, el mensaje lleva tu resultado y lo mandás vos. <a href="https://cifragrowth.com/privacidad.html">Privacidad</a></footer>
 </section>
 </main>
 <script>
@@ -239,13 +239,13 @@ const resultado=()=>{const c=cuenta(),k=clasifica(),i=k.i,s=i<0,g=s?null:GO[i],v
  if(S.src!==0)h+=`<div class="sec"><h3>${s?'Un ajuste para hacer esta semana':'Y una segunda, más silenciosa'}</h3><p>${S.src===1?'Sabés a medias':'No sabés'} de dónde viene cada cliente, así que no podés comparar qué te conviene pagar. Preguntá “¿cómo nos conociste?” en cada consulta y anotá la respuesta.</p></div>`;
  const bot=inv?'Pedí tu análisis sin cargo':'Coordinar una charla';
  h+=`<div class="sec"><h2 style="font-size:28px">${pub[0]}</h2><p>${pub[1]}</p><p>${inv?'Como ya estás invirtiendo, conviene mirar en qué se va esa plata. Te revisamos la cuenta sin cargo: los 3 problemas más importantes y una llamada de 20 minutos, en 3 días hábiles desde que nos das acceso. Hacemos hasta 3 por semana.':'Si querés, lo charlamos 15 minutos y vemos si te conviene empezar.'}</p><div class="fila">${WEB?`<button class="p" id="wa">${bot}</button>`:`<a class="b p" id="wa" href="https://cifragrowth.com/#contacto" target="_blank" rel="noopener">${bot}</a>`}<button class="g" id="otra">Empezar de nuevo</button></div><p class="s" style="margin-top:14px">Se abre WhatsApp con tu resultado escrito. Podés cambiarlo antes de mandarlo.</p></div>
- <div class="sec" id="correo"></div>
+ <div class="sec"><iframe id="mail" title="Recibir el resultado por mail" scrolling="no" style="display:block;border:0;width:calc(100% + 10px);margin:-5px;height:380px"></iframe></div>
  <div class="sec"><h3>¿Conocés a alguien con el caño roto?</h3><div class="fila" style="margin-top:12px"><button class="g" id="pasar">Copiar el link para pasarlo</button></div></div>`;
  C.innerHTML=h;
  wa('wa',()=>`Hola, hice La Gotera de Cifra${para?' ('+para+')':''}. ${vacia?'Todavía no me llegan consultas':pocos?`Me dio que ${tot?'pierdo pocas':'no pierdo'} consultas pero ${S.c?'compran pocos':'no me compran'}: ${cuantas(c.v,'','').trim().toLowerCase()} de ${total(c.N)} por mes`:s?`Me dio que mi cañería ${tot?'pierde poco':'está sana'}, con ${total(c.N)} consultas por mes`:`Mi gotera más grande está en ${g.n}${par.length?` (pareja con ${lista(par)})`:''}: de ${total(c.N)} consultas por mes, ${cuantas(c.l[i],'','').trim().toLowerCase()} se me ${uno(c.l[i])?'va':'van'} ahí`}. ${inv?'Ya invierto en publicidad y quiero pedir el análisis sin cargo.':'Todavía no invierto en publicidad y quiero coordinar una charla.'}`,k.id);
  correo(k,c);
  copiar('pasar',()=>'https://cifragrowth.com/gotera/?utm_source=recomendado&utm_medium=link&utm_campaign=gotera',()=>ev('gotera_compartir'));
- $('otra').onclick=()=>{S=ini();ir(-1)};
+ $('otra').onclick=()=>{if(enCurso)return;S=ini();ir(-1)};
  if(!s){copiar('cop',()=>g.m,()=>ev('gotera_copiar_mensaje',{resultado:k.id}));const r=$('rec'),pl=$('plata');pl.value=S.plata?plata(S.plata):'';
   const p=()=>{S.rec=+r.value;$('rn').textContent=S.rec;r.setAttribute('aria-valuetext',S.rec+' de cada 10');r.style.setProperty('--v',(S.rec-1)/4*100+'%');
    const x=recup(c,i),v=S.plata,anio=x<1,n=Math.round(anio?x*12:x),m=v?`, con un margen estimado de <b>$\u00a0${plata(n*v)}</b>${anio?' al año':''}`:'';
@@ -254,27 +254,39 @@ const resultado=()=>{const c=cuenta(),k=clasifica(),i=k.i,s=i<0,g=s?null:GO[i],v
   // mientras se escribe no se toca el texto; al salir del campo se ordena o se avisa
   pl.oninput=()=>{S.plata=pesos(pl.value)||0;$('malo').hidden=true;p()};pl.onfocus=()=>{if(S.plata)pl.value=plata(S.plata).replace(/\./g,'')};pl.onblur=()=>{const mal=isNaN(pesos(pl.value));$('malo').hidden=!mal;if(!mal)pl.value=S.plata?plata(S.plata):''};
   $('tapar').onclick=()=>{S.tapada=!S.tapada;p();if(innerWidth<=820&&S.tapada)scrollTo({top:0,behavior:quieto?'auto':'smooth'})};p()}};
-// Correo opcional. El campo va en un shadow root cerrado: la etiqueta de Google puede buscar correos en la página,
-// y así no lo encuentra. Solo sale hacia Web3Forms, que nos lo reenvía. En la vista previa no se manda nada.
-const correo=(k,c)=>{const vacia=!c.N,caja=$('correo'),r=caja.attachShadow({mode:'closed'}),q=i=>r.getElementById(i);
- r.innerHTML=`<style>${document.querySelector('style').textContent}.ca{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.45;cursor:pointer;margin:14px 0 0;max-width:56ch}.ca input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--rojo)}#co{font:500 17px Inter,sans-serif;width:100%;max-width:420px;min-height:50px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--alto);color:inherit}#co:focus{border-color:var(--tinta)}#co[aria-invalid=true]{border-color:var(--rojo)}#er{color:var(--rojo);margin:8px 0 0;font-weight:500}#er:empty{display:none}h3:focus{outline:0}</style>
- <div id="f"><h3>${vacia?'¿Te mandamos los mensajes por mail?':'¿Preferís pensarlo? Te lo mandamos por mail'}</h3><p>${vacia?'Tres mensajes para tener listos cuando empiecen a llegar consultas':'Tu resultado y los tres mensajes para copiar'}: para responder, para pasar precio y para hacer seguimiento. Te llega en un día hábil.</p>
+// Correo opcional. Va en un documento aparte (iframe sin etiquetas): lo que se escribe ahí no genera avisos en esta
+// página, no está en su contenido y se manda con el fetch de ese documento. Sale solo hacia Web3Forms, que nos lo reenvía.
+// Un pedido por vez: mientras uno está en curso no se puede mandar otro ni empezar de nuevo.
+const ACEPTA='También quiero recibir consejos de Cifra para conseguir y atender mejor las consultas. Me puedo dar de baja cuando quiera.',ACEPTA_V='2026-12-26';
+let enCurso=false;
+const correo=(k,c)=>{const vacia=!c.N,m=$('mail'),D=m.contentDocument,w=D?m.contentWindow:window,tema=document.documentElement.dataset.theme;let raiz=D;const q=i=>raiz.getElementById(i);
+ const estilo=`<style>${document.querySelector('style').textContent}
+html,body{height:auto;min-height:0;overflow:hidden}body{padding:5px}.ca{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.45;cursor:pointer;margin:14px 0 0;max-width:56ch}.ca input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--rojo)}#co{font:500 17px Inter,sans-serif;width:100%;max-width:420px;min-height:50px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--alto);color:inherit}#co:focus{border-color:var(--tinta)}#co[aria-invalid=true]{border-color:var(--rojo)}#er{color:var(--rojo);margin:8px 0 0;font-weight:500}#er:empty{display:none}h3:focus{outline:0}button:disabled{opacity:.6;cursor:default}</style>`,cuerpo=`<div id="f"><h3>${vacia?'¿Te mandamos los mensajes por mail?':'¿Preferís pensarlo? Te lo mandamos por mail'}</h3><p>${vacia?'Tres mensajes para tener listos cuando empiecen a llegar consultas':'Tu resultado y los tres mensajes para copiar'}: para responder, para pasar precio y para hacer seguimiento. Te llega en un día hábil.</p>
  <label for="co">Tu correo</label><input id="co" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="er"><p id="er" role="alert"></p>
- <label class="ca"><input id="ac" type="checkbox"><span>También quiero recibir consejos de Cifra para conseguir y atender mejor las consultas. Me puedo dar de baja cuando quiera.</span></label>
+ <label class="ca"><input id="ac" type="checkbox"><span>${ACEPTA}</span></label>
  <input id="bo" type="checkbox" tabindex="-1" aria-hidden="true" style="display:none"><div class="fila" style="margin-top:16px"><button class="g" id="en">${vacia?'Mandame los mensajes':'Mandame mi resultado'}</button></div>
- <p class="s" style="margin-top:14px">Con tu correo nos llegan tus respuestas y tu resultado, para poder armarte el mail. <a href="https://cifragrowth.com/privacidad.html" style="color:inherit">Privacidad</a></p></div>
+ <p class="s" style="margin:14px 0 0">Con tu correo nos llegan tus respuestas y tu resultado, para poder armarte el mail. <a href="https://cifragrowth.com/privacidad.html" style="color:inherit">Privacidad</a></p></div>
  <div id="ok" hidden><h3 tabindex="-1" id="lt"></h3><p>Mientras tanto, acá tenés los tres mensajes:</p>${GO.map((g,n)=>`<h3 style="margin-top:18px">${['Para responder','Para pasar precio','Para hacer seguimiento'][n]}</h3><div class="msj">${esc(g.m)}</div>`).join('')}</div>`;
- const co=q('co'),er=q('er'),en=q('en'),mal=t=>{er.textContent=t;co.setAttribute('aria-invalid',!!t);if(t)co.focus()};
+ if(D){D.open();D.write(`<!DOCTYPE html><html lang="es-AR"${tema?` data-theme="${tema}"`:''}><head><meta charset="utf-8"><base target="_blank">${document.querySelector('link[rel=stylesheet]').outerHTML}${estilo}</head><body>${cuerpo}</body></html>`);D.close();
+  new w.ResizeObserver(()=>{m.style.height=D.body.offsetHeight+'px'}).observe(D.body)}
+ // solo en la vista previa: ahí el navegador puede no dar acceso al iframe
+ else{const v=document.createElement('div');m.replaceWith(v);raiz=v.attachShadow({mode:'open'});raiz.innerHTML=estilo+cuerpo}
+ // el mismo número en cada reintento: si llegan dos mails iguales, es un solo pedido
+ const id=Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>x.toString(16).padStart(2,'0')).join('');
+ const co=q('co'),er=q('er'),en=q('en'),mal=(t,campo)=>{er.textContent=t;co.setAttribute('aria-invalid',!!campo);if(campo)co.focus()};
+ const traba=t=>{enCurso=t;en.disabled=t;$('otra').disabled=t};
  co.oninput=()=>{if(er.textContent)mal('')};co.onkeydown=e=>{if(e.key==='Enter')en.click()};
- en.onclick=async()=>{const m=co.value.trim().toLowerCase(),si=q('ac').checked;if(!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(m)||!co.validity.valid)return mal('Revisá el correo. Tiene que ser como nombre@ejemplo.com');
-  mal('');const o=en.textContent;en.disabled=true;en.textContent='Enviando…';
-  try{if(WEB){const d=pedido(k,c,m,si);d.set('botcheck',q('bo').checked?'on':'');const x=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:d,referrerPolicy:'origin'}),j=await x.json();if(!x.ok||j.success!==true)throw 0}
-   co.value='';q('f').hidden=true;q('lt').textContent=WEB?'Listo. Te lo mandamos en un día hábil.':'Vista previa: no se mandó nada.';q('ok').hidden=false;q('lt').focus();ev('gotera_mail',{resultado:k.id,acepta:si?'si':'no'})}
-  catch(e){en.disabled=false;en.textContent=o;mal('No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.')}}};
+ en.onclick=async()=>{if(enCurso)return;const t=co.value.trim().toLowerCase(),si=q('ac').checked;if(!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(t)||!co.validity.valid)return mal('Revisá el correo. Tiene que ser como nombre@ejemplo.com',true);
+  mal('');const o=en.textContent,corte=new w.AbortController(),reloj=setTimeout(()=>corte.abort(),window.CIFRA_ESPERA||15000);traba(true);en.textContent='Enviando…';
+  try{if(WEB){const d=pedido(w,k,c,t,si,id);if(q('bo').checked)d.set('botcheck','on');const x=await w.fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:d,referrerPolicy:'origin',signal:corte.signal}),j=await x.json();if(!x.ok||j.success!==true)throw 0}
+   co.value='';q('f').hidden=true;q('lt').textContent=WEB?'Listo. Te lo mandamos en un día hábil.':'Vista previa: no se mandó nada.';q('ok').hidden=false;q('lt').focus();ev('gotera_mail',{resultado:k.id})}
+  catch(e){en.textContent=o;mal(corte.signal.aborted?'Está tardando y no sabemos si llegó. Podés mandarlo de nuevo: si llega dos veces, lo tomamos como un solo pedido.':'No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.')}
+  clearTimeout(reloj);traba(false)}};
 // Lo que recibe Cifra: los datos y el mail ya redactado, para contestar con “Responder”. Nombres sin acentos: Web3Forms los rompe.
-const pedido=(k,c,m,si)=>{const d=new FormData(),p=(a,b)=>d.set(a,b),de=(q,x)=>aplica(q)?x+' de 10':'No aplica',u=new URLSearchParams(location.search).get('utm_source');
+const pedido=(w,k,c,m,si,id)=>{const d=new w.FormData(),p=(a,b)=>d.set(a,b),de=(q,x)=>aplica(q)?x+' de 10':'No aplica',u=new URLSearchParams(location.search).get('utm_source');
  p('access_key',window.CIFRA_FORM);p('subject','La Gotera: mandar resultado'+(si?' (acepta consejos)':' (NO acepta consejos)'));p('from_name','La Gotera');p('email',m);
- p('Acepta consejos por mail',si?'SI, marcó la casilla':'NO, mandar solo el resultado');if(para)p('Empresa',para);p('Rubro',RUB[S.rub][0]);p('Invierte en publicidad',S.ads===0?'Si':'No');p('Resultado',k.id.replace('_',' '));
+ p('Pedido',id+' · '+new Date().toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hourCycle:'h23'}));
+ p('Acepta consejos por mail',si?`SI. Texto que acepto (version ${ACEPTA_V}): ${ACEPTA}`:'NO, mandar solo el resultado y no sumar a la lista');if(para)p('Empresa',para);p('Rubro',RUB[S.rub][0]);p('Invierte en publicidad',S.ads===0?'Si':'No');p('Resultado',k.id.replace('_',' '));
  p('Consultas por mes',total(c.N));p('Contesta a tiempo',de(2,S.a));p('Pasa precio o turno',de(3,S.b));p('Compran',de(4,S.c));p('Vuelve a escribir',de(5,S.f));p('Sabe de donde vienen',Q[6].o[S.src]);p('Origen',u||'Directo o sin dato');
  const tit=C.querySelector('h1').textContent,baja=C.querySelector('h1+p').textContent;
  p('Mail para responder',`Hola, ¿cómo estás? Soy Gonzalo, de Cifra. Te paso lo que te dio La Gotera.\n\n${tit}. ${baja}\n\nEstos son los tres mensajes para copiar.\n\nPARA RESPONDER\n${GO[0].m}\n\nPARA PASAR PRECIO\n${GO[1].m}\n\nPARA HACER SEGUIMIENTO\n${GO[2].m}\n\n${!si?'Si te queda alguna duda, contestame este mail.':(S.ads===0?'Si querés, te revisamos la cuenta de anuncios sin cargo: los 3 problemas más importantes y una llamada de 20 minutos.':'Si querés, lo charlamos 15 minutos.')+' Contestame este mail y lo coordinamos.'}`);
