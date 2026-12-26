@@ -9,6 +9,7 @@ Sitio de **Cifra — Growth marketing**. Es un sitio estático: HTML, CSS y Java
 | `index.html` | El sitio principal. Todo en un archivo: estilos, scripts, diccionario de los 5 idiomas. |
 | `google-ads/index.html` | Landing del servicio de Google Ads (`cifragrowth.com/google-ads/`). |
 | `meta-ads/index.html` | Landing del servicio de Meta Ads (`cifragrowth.com/meta-ads/`). |
+| `gotera/` | La Gotera, el juego que muestra dónde se pierden las consultas (`cifragrowth.com/gotera/`). Sale de `_fuente/gotera.html` con `python3 _fuente/build_gotera.py`; no editarla a mano. `?para=Nombre` personaliza la bienvenida. |
 | `privacidad.html` | Política de privacidad (solo en español por ahora). |
 | `logos/` | Logos oficiales de cada plataforma, con su variante `-oscuro` para el modo oscuro. Ver `logos/LEEME.txt`. |
 | `og-cifra.jpg` | Imagen que se ve al compartir el link (WhatsApp, LinkedIn, etc.). |
