@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MCB5B5JF');</script>
+<!-- End Google Tag Manager -->
+<script>
+  // Misma medición que el resto del sitio. Esta página no tiene formulario propio:
+  // los botones llevan al formulario del home, que es el que dispara la conversión.
+  window.CIFRA_TRACKING = { ADS_ID: 'AW-18430783545', GA4_ID: 'G-KL5ER8QJXX' };
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', window.CIFRA_TRACKING.ADS_ID);
+  gtag('config', window.CIFRA_TRACKING.GA4_ID);
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desarrollo web a medida para empresas — Cifra Growth</title>
+<meta name="description" content="Desarrollo web a medida para empresas de servicios en Argentina: landings, webs, integraciones y herramientas propias, con la medición incluida desde el primer día.">
+<link rel="canonical" href="https://cifragrowth.com/desarrollo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Desarrollo web a medida para empresas — Cifra Growth">
+<meta property="og:description" content="Landings, webs, integraciones y herramientas propias para empresas de servicios, con la medición incluida desde el primer día.">
+<meta property="og:url" content="https://cifragrowth.com/desarrollo/">
+<meta property="og:image" content="https://cifragrowth.com/og-cifra.jpg">
+<link rel="icon" href="/icon-32.png" sizes="32x32">
+<link rel="icon" href="/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--papel:light-dark(#FAF8F4,#17140F);--alto:light-dark(#FFFFFF,#211D17);--tinta:light-dark(#1C1B19,#F3EFE7);--suave:light-dark(#6F695F,#A79E8E);
+--linea:light-dark(#E4DFD5,#332D24);--rojo:light-dark(#D93B2B,#F0594A);--rojo-suave:light-dark(#F3D9D5,#3A2320);--verde:light-dark(#4A6B5A,#7FA98F);--verde-suave:light-dark(#DCE6DF,#20302A);
+--noche:#141210;--noche2:#1F1B16;--crema:#F3EFE7;--crema2:#A79E8E;
+--sombra:0 18px 44px light-dark(rgba(28,27,25,.10),rgba(0,0,0,.34))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,54px);font-weight:800;line-height:1.03;letter-spacing:-.02em}
+h3{font-size:22px;font-weight:600;line-height:1.15}
+p{margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.dot{color:var(--rojo)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-p{background:var(--rojo);color:#fff}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 12px 26px color-mix(in srgb,var(--rojo) 38%,transparent)}
+.btn-g{border-color:color-mix(in srgb,var(--crema) 40%,transparent);color:var(--crema)}
+.btn-g:hover{border-color:var(--crema)}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--noche) 88%,transparent);backdrop-filter:blur(10px);color:var(--crema);border-bottom:1px solid #2c2620}
+nav .w{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:16px}
+.wm{font-family:Fraunces,serif;font-weight:700;font-size:34px;line-height:1;text-decoration:none;display:flex;align-items:baseline}
+.wm small{font:500 13px "IBM Plex Mono",monospace;color:var(--crema2);border:1px solid #3a332a;border-radius:6px;padding:2px 7px;margin-left:12px;transform:translateY(-6px)}
+.links{display:flex;gap:26px;align-items:center;font-size:15px}
+.links a:not(.btn){text-decoration:none;color:var(--crema2)}
+.links a:not(.btn):hover{color:var(--crema)}
+.links .btn{min-height:42px;padding:0 18px}
+
+.hero{background:var(--noche);color:var(--crema);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 75%)}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:56px;align-items:center;padding-top:72px;padding-bottom:88px}
+.kicker{display:flex;align-items:center;gap:12px;font:500 13px "IBM Plex Mono",monospace;color:var(--crema2);margin-bottom:22px}
+.kicker i{width:36px;height:1.5px;background:var(--rojo)}
+h1{font-size:clamp(42px,6vw,80px);font-weight:800;line-height:1;letter-spacing:-.025em}
+h1 .tipeo{color:var(--rojo)}
+h1 .cursor{display:inline-block;width:.07em;height:.82em;background:var(--rojo);margin-left:4px;vertical-align:-.06em;animation:parpadeo 1s steps(1) infinite}
+.bajada{font-size:clamp(17px,1.4vw,20px);color:var(--crema2);margin:24px 0 32px;max-width:32em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.nota{font-size:14px;color:var(--crema2);margin-top:18px;display:flex;align-items:center;gap:10px}
+.nota b{width:8px;height:8px;border-radius:50%;background:#5fbf7a;animation:latido 2s infinite}
+
+.taller{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:20px;border:1px solid #332c24;box-shadow:0 30px 70px rgba(0,0,0,.5);background:var(--noche2);animation:flotaA 7s ease-in-out infinite}
+.pest{grid-column:1/-1;display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid #332c24;font:12px "IBM Plex Mono",monospace;color:var(--crema2)}
+.pest i{width:10px;height:10px;border-radius:50%;background:#3a332a}
+.pest span{margin-left:10px}
+.codigo{font:12.5px/1.75 "IBM Plex Mono",monospace;padding:16px;color:#cfc6b6;min-height:330px;white-space:pre;overflow:hidden;border-right:1px solid #332c24}
+.codigo .k{color:#F0594A}.codigo .s{color:#9fd3a9}.codigo .c{color:#6f675b}
+.vista{background:#FAF8F4;color:#1C1B19;padding:18px;display:flex;flex-direction:column;gap:10px;border-radius:0 0 19px 0}
+.vista>*{opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.vista>.on{opacity:1;transform:none}
+.v-t{font:700 21px/1.1 Fraunces,serif}
+.v-l{height:8px;border-radius:4px;background:#E4DFD5}
+.v-f{border:1px solid #E4DFD5;border-radius:12px;padding:11px;display:grid;gap:7px;background:#fff}
+.v-c{height:28px;border-radius:7px;border:1px solid #E4DFD5;font-size:11.5px;color:#8A8378;padding:5px 8px;overflow:hidden;white-space:nowrap}
+.v-c.lleno{color:#1C1B19}
+.v-b{height:32px;border-radius:999px;background:#D93B2B;color:#fff;font-size:12.5px;font-weight:600;display:grid;place-items:center}
+.v-w{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:#2f7a45;background:#e3f3e7;border-radius:999px;padding:6px 10px;width:max-content}
+.aviso{position:absolute;right:-14px;bottom:-22px;background:var(--alto);color:var(--tinta);border-radius:14px;padding:12px 14px;box-shadow:var(--sombra);display:flex;gap:12px;align-items:center;font-size:13.5px;opacity:0;transform:translateY(12px) scale(.96);transition:opacity .5s,transform .5s;animation:flotaB 6s ease-in-out infinite}
+.aviso.on{opacity:1;transform:none}
+.aviso b{font:800 26px Fraunces,serif;color:var(--rojo)}
+.aviso span{display:block;color:var(--suave);font-size:12px}
+
+.cinta{overflow:hidden;border-block:1px solid var(--linea);background:var(--alto);padding:16px 0}
+.pista{display:flex;width:max-content;animation:cinta 34s linear infinite}
+.pista span{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.04em;padding:0 22px;white-space:nowrap;color:var(--suave)}
+.pista span.r{color:var(--rojo);padding:0}
+
+.sec{padding:96px 0}
+.cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:end;margin-bottom:48px}
+.cab p{color:var(--suave);font-size:18px}
+.etq{font:500 13px "IBM Plex Mono",monospace;color:var(--rojo);margin-bottom:14px;display:block}
+
+.servs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.serv{position:relative;background:var(--alto);border:1px solid var(--linea);border-radius:22px;padding:26px;overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s,opacity .6s}
+.serv:hover{transform:translateY(-6px);box-shadow:var(--sombra);border-color:color-mix(in srgb,var(--rojo) 40%,var(--linea))}
+.ico{width:58px;height:58px;border-radius:16px;background:var(--rojo-suave);display:grid;place-items:center;margin-bottom:22px}
+.ico svg{width:30px;height:30px;stroke:var(--rojo);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.serv:hover .ico svg .m{animation:mueve 1.2s ease-in-out infinite}
+.serv p{color:var(--suave);margin-top:10px}
+.serv ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:7px;font-size:14.5px}
+.serv li{display:flex;gap:9px}
+.serv li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:2px;background:var(--rojo);transform:rotate(45deg)}
+.num{position:absolute;right:18px;top:12px;font:800 64px Fraunces,serif;color:var(--linea);line-height:1}
+
+.proc{background:var(--noche);color:var(--crema)}
+.proc .cab p{color:var(--crema2)}
+.linea-t{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.linea-t::before,.linea-t::after{content:"";position:absolute;left:0;top:22px;height:2px;background:#3a332a;width:100%}
+.linea-t::after{background:var(--rojo);width:var(--avance,0%);transition:width .2s linear}
+.paso{position:relative;padding-top:64px}
+.paso b{position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--noche);border:2px solid #3a332a;font:700 18px Fraunces,serif;transition:.4s;z-index:1}
+.paso.hecho b{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.paso p{color:var(--crema2);margin-top:10px}
+.paso .mono{display:block;font-size:12.5px;color:var(--rojo);margin-top:14px}
+
+.medir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.medir ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.medir li{display:flex;gap:14px;align-items:flex-start}
+.medir li i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--verde-suave);display:grid;place-items:center;color:var(--verde);font-style:normal;font-weight:700;font-size:14px}
+.flujo{background:var(--alto);border:1px solid var(--linea);border-radius:24px;padding:26px;box-shadow:var(--sombra)}
+.flujo svg{width:100%;height:auto;display:block}
+.flujo .nodo rect{fill:var(--papel);stroke:var(--linea);stroke-width:1.5}
+.flujo .nodo text{fill:var(--tinta);font:600 14px Inter,sans-serif}
+.flujo .nodo .sub{fill:var(--suave);font:500 11px "IBM Plex Mono",monospace}
+.flujo .camino{fill:none;stroke:var(--linea);stroke-width:2;stroke-dasharray:5 6}
+.flujo .pulso{fill:var(--rojo)}
+.flujo .fin rect{fill:var(--verde-suave);stroke:var(--verde)}
+.flujo .fin text{fill:var(--verde)}
+.flujo p{font-size:13px;color:var(--suave);margin-top:12px}
+
+.quien{background:var(--alto);border-block:1px solid var(--linea)}
+.q-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:8px}
+.q-card{border-radius:22px;padding:28px;border:1px solid var(--linea);background:var(--papel)}
+.q-card.dest{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.q-card.dest p{color:color-mix(in srgb,var(--papel) 75%,transparent)}
+.q-card p{color:var(--suave);margin-top:10px}
+.q-card .mono{font-size:12.5px;color:var(--rojo);display:block;margin-bottom:12px}
+
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px}
+details{border-bottom:1px solid var(--linea);padding:20px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:18px;min-height:30px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 Fraunces,serif;color:var(--rojo);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--suave);margin-top:12px;max-width:44em}
+
+.cierre{background:var(--rojo);color:#fff;position:relative;overflow:hidden}
+.cierre::before{content:"</>";position:absolute;right:-20px;bottom:-60px;font:800 clamp(160px,22vw,300px)/1 Fraunces,serif;color:#ffffff1f}
+.cierre .w{position:relative;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;padding-top:80px;padding-bottom:80px}
+.cierre p{opacity:.92;margin-top:14px;max-width:34em;font-size:18px}
+.cierre .btn{background:#fff;color:#B32A1C}
+.cierre .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.2)}
+footer{background:var(--noche);color:var(--crema2);font-size:14px}
+footer .w{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px}
+footer .wm{font-size:26px;color:var(--crema)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1)}
+.rv.in{opacity:1;transform:none}
+@keyframes parpadeo{50%{opacity:0}}
+@keyframes latido{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+@keyframes flotaA{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes flotaB{0%,100%{translate:0 0}50%{translate:0 8px}}
+@keyframes cinta{to{transform:translateX(-50%)}}
+@keyframes mueve{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+
+@media(max-width:900px){
+  .hero .w,.medir,.faq,.cab{grid-template-columns:minmax(0,1fr)}
+  .links a:not(.btn){display:none}
+  .linea-t{grid-template-columns:minmax(0,1fr)}
+  .linea-t::before,.linea-t::after{left:22px;top:0;width:2px;height:100%}
+  .linea-t::after{height:var(--avance,0%);width:2px}
+  .paso{padding:0 0 26px 72px}
+  .aviso{right:8px}
+}
+@media(max-width:560px){
+  .taller{grid-template-columns:minmax(0,1fr)}
+  .codigo{min-height:0;height:150px;border-right:0;border-bottom:1px solid #332c24}
+  .vista{border-radius:0 0 19px 19px}
+  .wm small{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.vista>*{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="w">
+    <a class="wm" href="/">cifra<span class="dot">.</span><small>desarrollo</small></a>
+    <div class="links">
+      <a href="#que-hacemos">Qué hacemos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#medicion">Medición</a>
+      <a class="btn btn-p" href="/#contacto">Hablemos</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="w">
+    <div>
+      <p class="kicker"><i></i>Cifra Growth · desarrollo web a medida</p>
+      <h1>Webs que traen <span class="tipeo" id="tipeo">consultas</span><span class="cursor" aria-hidden="true"></span></h1>
+      <p class="bajada">Landings, webs para empresas, integraciones y herramientas propias para empresas de servicios. Cada proyecto sale con la medición lista para saber qué campañas traen formularios y clics a WhatsApp.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="/#contacto">Contanos tu proyecto ↗</a>
+        <a class="btn btn-g" href="#que-hacemos">Ver qué hacemos ↓</a>
+      </div>
+      <p class="nota"><b aria-hidden="true"></b>Te escribimos por WhatsApp en el día, de lunes a viernes.</p>
+    </div>
+
+    <div class="taller" aria-hidden="true">
+      <div class="pest"><i></i><i></i><i></i><span>landing.html · vista previa</span></div>
+      <div class="codigo" id="codigo"></div>
+      <div class="vista" id="vista">
+        <div class="v-t">Instalaciones eléctricas para edificios</div>
+        <div class="v-l" style="width:90%"></div>
+        <div class="v-l" style="width:72%"></div>
+        <div class="v-f">
+          <div class="v-c" id="vc1">Nombre</div>
+          <div class="v-c" id="vc2">WhatsApp</div>
+          <div class="v-b">Pedir presupuesto</div>
+        </div>
+        <div class="v-w">● Escribinos por WhatsApp</div>
+      </div>
+      <div class="aviso" id="aviso"><b id="cuenta">1</b><div>Formulario enviado<span>registrado en tus campañas</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div class="pista" id="pista"></div></div>
+
+<section class="sec" id="que-hacemos">
+  <div class="w">
+    <div class="cab rv">
+      <div><span class="etq">Qué hacemos</span><h2>Desde una landing hasta una herramienta propia<span class="dot">.</span></h2></div>
+      <p>Proyectos concretos, con un alcance por escrito antes de empezar y la misma idea de fondo: que la web sea un canal de consultas, no un folleto.</p>
+    </div>
+    <div class="servs" id="servs"></div>
+  </div>
+</section>
+
+<section class="sec proc" id="proceso">
+  <div class="w">
+    <div class="cab rv">
+      <div><span class="etq">Proceso</span><h2>Sabés qué recibís y cuándo, antes de arrancar<span class="dot">.</span></h2></div>
+      <p>Cuatro pasos, con revisiones acordadas en el medio.</p>
+    </div>
+    <div class="linea-t" id="linea"></div>
+  </div>
+</section>
+
+<section class="sec" id="medicion">
+  <div class="w medir">
+    <div class="rv">
+      <span class="etq">Lo que siempre incluye</span>
+      <h2>La web sale medida desde el primer día<span class="dot">.</span></h2>
+      <ul>
+        <li><i>✓</i><span>Formularios y clics a WhatsApp medidos en Google Analytics y en tus campañas de Google y Meta.</span></li>
+        <li><i>✓</i><span>Cada formulario probado de punta a punta antes de la entrega.</span></li>
+        <li><i>✓</i><span>Pensada primero para celular, que es donde llega la mayoría de la gente.</span></li>
+        <li><i>✓</i><span>Acceso completo para vos: la web y los datos son tuyos.</span></li>
+      </ul>
+    </div>
+    <div class="flujo rv">
+      <svg viewBox="0 0 560 300" role="img" aria-label="Recorrido: anuncio, web, formulario o WhatsApp, y registro en las campañas">
+        <path class="camino" id="c1" d="M140 70 H 270"/>
+        <path class="camino" id="c2" d="M330 100 V 150 Q330 170 310 170 H 140 Q120 170 120 190 V 210"/>
+        <path class="camino" id="c3" d="M330 100 V 190 Q330 210 350 210 H 400"/>
+        <g class="nodo"><rect x="20" y="40" width="120" height="60" rx="14"/><text x="38" y="68">Anuncio</text><text class="sub" x="38" y="86">Google · Meta</text></g>
+        <g class="nodo"><rect x="270" y="40" width="120" height="60" rx="14"/><text x="288" y="68">Tu web</text><text class="sub" x="288" y="86">landing</text></g>
+        <g class="nodo"><rect x="40" y="210" width="160" height="60" rx="14"/><text x="58" y="238">Formulario</text><text class="sub" x="58" y="256">envío medido</text></g>
+        <g class="nodo fin"><rect x="400" y="180" width="140" height="60" rx="14"/><text x="418" y="208">WhatsApp</text><text class="sub" x="418" y="226">clic medido</text></g>
+        <circle class="pulso" r="6"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#c1"/></animateMotion></circle>
+        <circle class="pulso" r="6"><animateMotion dur="3.2s" begin="1s" repeatCount="indefinite"><mpath href="#c2"/></animateMotion></circle>
+        <circle class="pulso" r="6"><animateMotion dur="2.8s" begin="1.6s" repeatCount="indefinite"><mpath href="#c3"/></animateMotion></circle>
+      </svg>
+      <p>Medimos el envío del formulario y el clic a WhatsApp. Si nos pasás qué consultas cerraste, vemos qué campañas terminan en venta.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec quien">
+  <div class="w">
+    <div class="cab rv">
+      <div><span class="etq">Quién lo hace</span><h2>Un solo interlocutor, aunque haga falta más de una persona<span class="dot">.</span></h2></div>
+      <p>Según el tamaño del proyecto, lo resolvemos nosotros o sumamos desarrolladores con los que trabajamos.</p>
+    </div>
+    <div class="q-grid">
+      <div class="q-card rv"><span class="mono">Proyectos chicos</span><h3>Los hacemos nosotros</h3><p>Landings, cambios en tu web, formularios, integraciones y medición.</p></div>
+      <div class="q-card rv"><span class="mono">Proyectos grandes</span><h3>Sumamos desarrolladores</h3><p>E-commerce, aplicaciones y portales, con desarrolladores con los que ya trabajamos.</p></div>
+      <div class="q-card dest rv"><span class="mono">Siempre</span><h3>Cifra coordina</h3><p>Hablás con nosotros de punta a punta, y la web queda conectada con tus campañas.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="w faq">
+    <div class="rv"><span class="etq">Preguntas frecuentes</span><h2>Lo que nos suelen preguntar<span class="dot">.</span></h2></div>
+    <div id="faq" class="rv"></div>
+  </div>
+</section>
+
+<section class="cierre">
+  <div class="w">
+    <div>
+      <h2>¿Tenés un proyecto en mente?</h2>
+      <p>Dejanos tu WhatsApp y te escribimos en el día para una charla de 15 minutos. Te decimos si lo podemos hacer y cómo lo encararíamos.</p>
+    </div>
+    <a class="btn" href="/#contacto">Contanos tu proyecto ↗</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w"><a class="wm" href="/" style="text-decoration:none">cifra<span class="dot">.</span></a><span>Cifra Growth · Buenos Aires, Argentina · <a href="/privacidad">Privacidad</a></span></div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const servs=[
+  ['Landing pages','Una página enfocada en un servicio, para tus campañas o tu web.',['Formulario y botón de WhatsApp','Pensada para celular','Lista para Google Ads y Meta Ads'],'<rect x="4" y="4" width="22" height="22" rx="3"/><path d="M4 10h22"/><path class="m" d="M9 16h12M9 20h7"/>'],
+  ['Webs para empresas','Tu web, nueva o rehecha, con lo que un cliente necesita para decidirse.',['Servicios, casos y contacto claros','Preparada para buscadores','Fácil de actualizar'],'<circle cx="15" cy="15" r="11"/><path d="M4 15h22M15 4c3 3 4.5 7 4.5 11S18 23 15 26c-3-3-4.5-7-4.5-11S12 7 15 4"/>'],
+  ['Integraciones','Que cada consulta llegue adonde la necesitás, sin copiar a mano.',['Formularios a WhatsApp, mail o CRM','Avisos al equipo comercial','Medición de punta a punta'],'<circle cx="7" cy="15" r="3"/><circle cx="23" cy="8" r="3"/><circle cx="23" cy="22" r="3"/><path class="m" d="M10 14l10-5M10 16l10 5"/>'],
+  ['Desarrollo a medida','Herramientas propias cuando una plantilla no alcanza.',['Cotizadores y calculadoras','Portales para clientes','E-commerce y aplicaciones'],'<path d="M11 8l-7 7 7 7M19 8l7 7-7 7"/><path class="m" d="M17 5l-4 20"/>']
+];
+$('servs').innerHTML=servs.map(([t,d,l,ico],i)=>`<article class="serv rv"><span class="num">0${i+1}</span><div class="ico"><svg viewBox="0 0 30 30">${ico}</svg></div><h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+const pasos=[
+  ['Charla de 15 minutos','Nos contás qué necesitás y te decimos si lo podemos hacer.','Día 1'],
+  ['Alcance por escrito','Qué incluye, qué no, plazos y precio, antes de empezar.','Antes de arrancar'],
+  ['Desarrollo con revisiones','Ves avances y pedís cambios en etapas acordadas.','Durante el proyecto'],
+  ['Entrega con medición','Publicamos, probamos cada formulario y queda todo medido.','Entrega']
+];
+$('linea').innerHTML=pasos.map(([t,d,m],i)=>`<div class="paso"><b>${i+1}</b><h3>${t}</h3><p>${d}</p><span class="mono">${m}</span></div>`).join('');
+
+const faq=[
+  ['¿Cuánto cuesta?','Depende del alcance. Después de la charla te mandamos una propuesta por escrito con el precio de lo que acordemos.'],
+  ['¿Cuánto tarda?','Depende del proyecto. Una landing es lo más rápido; el plazo de cada proyecto queda escrito en la propuesta.'],
+  ['¿Puedo editar la web después?','Sí. Te damos acceso completo y te mostramos cómo hacer los cambios más comunes.'],
+  ['¿También manejan la publicidad?','Sí, es nuestra especialidad: Google Ads y Meta Ads. Si ya invertís, podemos empezar por un análisis sin cargo de tu cuenta.']
+];
+$('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const items=['Landing pages','Webs para empresas','Formularios a WhatsApp','Cotizadores','Portales para clientes','Integraciones con CRM','E-commerce','Medición incluida'];
+const grupo=items.map(x=>`<span>${x}</span><span class="r">◆</span>`).join('');
+$('pista').innerHTML=grupo+grupo;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const linea=$('linea'),pasosEl=[...linea.children];
+const avanzar=()=>{const r=linea.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.75-r.top)/(r.height+vh*.25)));linea.style.setProperty('--avance',(p*100).toFixed(1)+'%');pasosEl.forEach((el,i)=>el.classList.toggle('hecho',p>=i/pasosEl.length+.02))};
+addEventListener('scroll',avanzar,{passive:true});avanzar();
+
+const palabras=['consultas','clientes','presupuestos','llamadas'];
+const tip=$('tipeo');
+if(!quieto){let i=0,j=palabras[0].length,borrando=true;
+  const paso=()=>{const w=palabras[i];if(borrando){j--;tip.textContent=w.slice(0,j);if(j===0){borrando=false;i=(i+1)%palabras.length}setTimeout(paso,j===0?250:45)}else{const n=palabras[i];j++;tip.textContent=n.slice(0,j);if(j===n.length){borrando=true;setTimeout(paso,2200)}else setTimeout(paso,85)}};
+  setTimeout(paso,2400)}
+
+const lineas=[
+  ['<span class="c">&lt;!-- landing de servicios --&gt;</span>',-1],
+  ['<span class="k">&lt;h1&gt;</span>Instalaciones eléctricas<span class="k">&lt;/h1&gt;</span>',0],
+  ['<span class="k">&lt;p&gt;</span>Para edificios y consorcios<span class="k">&lt;/p&gt;</span>',1],
+  ['',2],
+  ['<span class="k">&lt;form</span> id=<span class="s">"consulta"</span><span class="k">&gt;</span>',3],
+  ['  <span class="k">&lt;input</span> name=<span class="s">"nombre"</span><span class="k">&gt;</span>',-1],
+  ['  <span class="k">&lt;input</span> name=<span class="s">"whatsapp"</span><span class="k">&gt;</span>',-1],
+  ['<span class="k">&lt;/form&gt;</span>',-1],
+  ['<span class="k">&lt;a</span> href=<span class="s">"wa.me/…"</span><span class="k">&gt;</span>WhatsApp<span class="k">&lt;/a&gt;</span>',4],
+  ['',-1],
+  ['<span class="c">// medir el envío</span>',-1],
+  ['gtag(<span class="s">"event"</span>, <span class="s">"conversion"</span>)',-1]
+];
+const cod=$('codigo'),vis=[...$('vista').children],aviso=$('aviso'),cuenta=$('cuenta'),vc1=$('vc1'),vc2=$('vc2');
+let enviados=0;
+const dormir=ms=>new Promise(r=>setTimeout(r,ms));
+const ciclo=async()=>{
+  cod.innerHTML='';vis.forEach(v=>v.classList.remove('on'));aviso.classList.remove('on');
+  for(const el of [vc1,vc2])el.classList.remove('lleno');vc1.textContent='Nombre';vc2.textContent='WhatsApp';
+  for(const [l,v] of lineas){cod.innerHTML+=l+'\n';if(v>=0)vis[v].classList.add('on');await dormir(380)}
+  await dormir(500);
+  for(const [el,t] of [[vc1,'Laura, consorcio Belgrano'],[vc2,'11 5555-0000']]){el.classList.add('lleno');el.textContent='';for(const ch of t){el.textContent+=ch;await dormir(38)}await dormir(250)}
+  await dormir(400);enviados++;cuenta.textContent=enviados;aviso.classList.add('on');
+  await dormir(3800);ciclo();
+};
+if(quieto){cod.innerHTML=lineas.map(l=>l[0]).join('\n');vis.forEach(v=>v.classList.add('on'));aviso.classList.add('on')}else ciclo();
+}
+</script>
+</body>
+</html>
