@@ -1,6 +1,6 @@
 # cifragrowth.com
 
-Sitio de **Cifra — Growth marketing**. Es un sitio estático: HTML, CSS y JavaScript en un solo archivo por página, sin build ni dependencias. Se publica en **Cloudflare (Workers & Pages)** subiendo la carpeta completa.
+Sitio de **Cifra Growth**. Es un sitio estático: HTML, CSS y JavaScript en un solo archivo por página, sin build ni dependencias. Se publica en **Cloudflare**.
 
 ## Qué hay acá
 
@@ -16,14 +16,18 @@ Sitio de **Cifra — Growth marketing**. Es un sitio estático: HTML, CSS y Java
 | `icon-32.png`, `icon-192.png`, `apple-touch-icon.png` | Íconos. |
 | `robots.txt`, `sitemap.xml` | Para buscadores. |
 | `google3c8ca1bfece49a12.html` | Archivo de verificación de Google Search Console. **No borrar**, se pierde la verificación. |
+| `googlecbbf11e05f2b744b.html` | Archivo de verificación de Google Search Console (cuenta de Gonzalo). **No borrar**, se pierde la verificación. |
 | `_fuente/` | Herramientas de mantenimiento. No se publica (ver abajo). |
 
 ## Cómo se publica
 
-1. Cloudflare → **Workers & Pages → cifra-landing → New deployment**.
-2. Subir la **carpeta entera**, no archivos sueltos.
-3. El archivo de la raíz tiene que llamarse exactamente `index.html`. Si se sube como `index_2.html` (Chrome numera las descargas repetidas), el sitio devuelve 404.
-4. Después de subir, recargar con `Cmd + Shift + R`.
+**Todo lo que llega a `main` se publica solo** en cifragrowth.com: Cloudflare (Worker `cifra`) está conectado a este repositorio.
+
+1. Trabajar en una rama y pasarla a `main` solo con la publicación aprobada.
+2. No subir carpetas a mano en Cloudflare: el próximo cambio en `main` las pisa.
+3. Para volver atrás: Cloudflare → **Workers & Pages → cifra → Deployments**.
+
+`.assetsignore` lista los archivos internos que no se publican.
 
 ## Idiomas
 
