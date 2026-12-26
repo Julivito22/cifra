@@ -14,9 +14,11 @@ html = (RAIZ / "_fuente/gotera.html").read_text(encoding="utf-8")
 gtm = re.search(r"<!-- Google Tag Manager -->\s*<script>(.*?)</script>\s*<!-- End Google Tag Manager -->", lp, re.S).group(1).strip()
 ids = {k: re.search(k + r":\s*'([^']+)'", lp).group(1) for k in ("ADS_ID", "ADS_LABEL_WA", "GA4_ID")}
 
+formulario = re.search(r'name="access_key"[^>]*value="([^"]+)"', lp).group(1)
+
 URL = "https://cifragrowth.com/gotera/"
 TIT = "La Gotera: encontrá dónde se te van las consultas | Cifra Growth"
-DES = "Ocho preguntas para dueños de empresas de servicios. Mirá en qué paso se pierden tus consultas y llevate un mensaje listo para arreglarlo. Sin mail ni registro."
+DES = "Ocho preguntas para dueños de empresas de servicios. Mirá en qué paso se pierden tus consultas y llevate un mensaje listo para arreglarlo. Ves el resultado sin dejar ningún dato."
 CORTO = "Antes de pagar más publicidad, encontrá tu gotera"
 
 # Antes de cargar Google se limpia la dirección. De los utm pasan solo los valores de esta lista;
@@ -64,6 +66,7 @@ window.CIFRA_WEB = true; window.CIFRA_MEDIR = false; window.CIFRA_PARA = '';
 
 cabeza = f"""{LIMPIEZA}
 <script>
+window.CIFRA_FORM = '{formulario}'; // clave pública de Web3Forms, la misma de los formularios del sitio
 window.CIFRA_TRACKING = {{ ADS_ID: '{ids["ADS_ID"]}', ADS_LABEL_WA: '{ids["ADS_LABEL_WA"]}', GA4_ID: '{ids["GA4_ID"]}' }};
 if (window.CIFRA_MEDIR) {{
   {gtm}
