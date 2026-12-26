@@ -10,33 +10,53 @@ RAIZ = Path(__file__).resolve().parent.parent
 lp = (RAIZ / "google-ads/index.html").read_text(encoding="utf-8")
 html = (RAIZ / "_fuente/gotera.html").read_text(encoding="utf-8")
 
-gtm = re.search(r"<!-- Google Tag Manager -->.*?<!-- End Google Tag Manager -->", lp, re.S).group(0)
+gtm = re.search(r"<!-- Google Tag Manager -->\s*<script>(.*?)</script>\s*<!-- End Google Tag Manager -->", lp, re.S).group(1).strip()
 ids = {k: re.search(k + r":\s*'([^']+)'", lp).group(1) for k in ("ADS_ID", "ADS_LABEL_WA", "GA4_ID")}
-noscript = re.search(r"<!-- Google Tag Manager \(noscript\) -->.*?<!-- End Google Tag Manager \(noscript\) -->", lp, re.S).group(0)
 
 URL = "https://cifragrowth.com/gotera/"
 TIT = "La Gotera: encontrá dónde se te van las consultas | Cifra Growth"
 DES = "Ocho preguntas para dueños de empresas de servicios. Mirá en qué paso se pierden tus consultas y llevate un mensaje listo para arreglarlo. Sin mail ni registro."
 CORTO = "Antes de pagar más publicidad, encontrá tu gotera"
 
-# El nombre de ?para= se saca de la dirección antes de cargar Google, para que no llegue a Analytics.
-PARA = """<script>
-(function(){try{
-  var u = new URL(location.href), p = u.searchParams.get('para');
-  if (p){ sessionStorage.setItem('gotera_para', p); u.searchParams.delete('para'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
-  window.CIFRA_PARA = p || sessionStorage.getItem('gotera_para') || '';
-}catch(e){}})();
+# Antes de cargar Google se limpia la dirección: queda solo el origen de la visita (utm y clic de anuncio).
+# El nombre de #para= se lee en el navegador y queda en el historial de esa pestaña, no en la dirección.
+# Si algo de esto falla, CIFRA_MEDIR queda en false y no se carga ninguna etiqueta de Google.
+LIMPIEZA = """<script>
+window.CIFRA_WEB = true; window.CIFRA_MEDIR = false; window.CIFRA_PARA = '';
+(function(){
+  var SI = /^(utm_(source|medium|campaign|content|term|id)|gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid)$/, D = document;
+  function limpiar(){
+    var u = new URL(location.href), q = new URLSearchParams(), nombre = '';
+    try { nombre = new URLSearchParams(u.hash.slice(1)).get('para') || (history.state && history.state.para) || ''; } catch (e) {}
+    u.searchParams.forEach(function(v, k){ if (SI.test(k) && !/@|%40/.test(v) && !q.has(k)) q.set(k, v); });
+    var limpia = u.origin + u.pathname + (q.toString() ? '?' + q : '');
+    history.replaceState(nombre ? { para: nombre } : null, '', limpia);
+    window.CIFRA_PARA = nombre;
+    return limpia;
+  }
+  try {
+    var limpia = limpiar(), ref = '';
+    if (D.referrer) { var o = new URL(D.referrer); ref = o.origin + (o.origin === location.origin ? o.pathname : '/'); }
+    Object.defineProperty(D, 'referrer', { configurable: true, get: function(){ return ref; } });
+    window.CIFRA_PAGINA = { page_location: limpia, page_referrer: ref };
+    window.CIFRA_MEDIR = location.href === limpia && D.referrer === ref;
+    // si pegan un link personalizado con el juego ya abierto, se limpia antes de que Google lo vea
+    addEventListener('popstate', function(e){ if (location.hash) { e.stopImmediatePropagation(); limpiar(); location.reload(); } }, true);
+  } catch (e) {}
+})();
 </script>"""
 
-cabeza = f"""{PARA}
-{gtm}
+cabeza = f"""{LIMPIEZA}
 <script>
 window.CIFRA_TRACKING = {{ ADS_ID: '{ids["ADS_ID"]}', ADS_LABEL_WA: '{ids["ADS_LABEL_WA"]}', GA4_ID: '{ids["GA4_ID"]}' }};
-window.dataLayer = window.dataLayer || [];
-function gtag(){{dataLayer.push(arguments);}}
-gtag('js', new Date());
-gtag('config', window.CIFRA_TRACKING.ADS_ID);
-gtag('config', window.CIFRA_TRACKING.GA4_ID);
+if (window.CIFRA_MEDIR) {{
+  {gtm}
+  window.gtag = function(){{ dataLayer.push(arguments); }};
+  gtag('set', window.CIFRA_PAGINA);
+  gtag('js', new Date());
+  gtag('config', window.CIFRA_TRACKING.ADS_ID);
+  gtag('config', window.CIFRA_TRACKING.GA4_ID);
+}}
 </script>
 <meta name="description" content="{DES}">
 <link rel="canonical" href="{URL}">
@@ -58,8 +78,8 @@ gtag('config', window.CIFRA_TRACKING.GA4_ID);
 html = re.sub(r'<meta name="claude:search"[^>]*>\n', "", html)
 html = re.sub(r"<title>.*?</title>", f"<title>{TIT}</title>", html)
 html = re.sub(r"window\.__g=.*\n", "", html)
-html = html.replace("<!--CABEZA-->", cabeza).replace("<body>\n", f"<body>\n{noscript}\n", 1)
-assert "<!--CABEZA-->" not in html and html.count("GTM-") == 2
+html = html.replace("<!--CABEZA-->", cabeza)
+assert "<!--CABEZA-->" not in html and html.count("GTM-") == 1 and "ns.html" not in html
 
 (RAIZ / "gotera").mkdir(exist_ok=True)
 (RAIZ / "gotera/index.html").write_text(html, encoding="utf-8")

@@ -5,26 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Gotera: encontrá dónde se te van las consultas | Cifra Growth</title>
 <script>
-(function(){try{
-  var u = new URL(location.href), p = u.searchParams.get('para');
-  if (p){ sessionStorage.setItem('gotera_para', p); u.searchParams.delete('para'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
-  window.CIFRA_PARA = p || sessionStorage.getItem('gotera_para') || '';
-}catch(e){}})();
+window.CIFRA_WEB = true; window.CIFRA_MEDIR = false; window.CIFRA_PARA = '';
+(function(){
+  var SI = /^(utm_(source|medium|campaign|content|term|id)|gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid)$/, D = document;
+  function limpiar(){
+    var u = new URL(location.href), q = new URLSearchParams(), nombre = '';
+    try { nombre = new URLSearchParams(u.hash.slice(1)).get('para') || (history.state && history.state.para) || ''; } catch (e) {}
+    u.searchParams.forEach(function(v, k){ if (SI.test(k) && !/@|%40/.test(v) && !q.has(k)) q.set(k, v); });
+    var limpia = u.origin + u.pathname + (q.toString() ? '?' + q : '');
+    history.replaceState(nombre ? { para: nombre } : null, '', limpia);
+    window.CIFRA_PARA = nombre;
+    return limpia;
+  }
+  try {
+    var limpia = limpiar(), ref = '';
+    if (D.referrer) { var o = new URL(D.referrer); ref = o.origin + (o.origin === location.origin ? o.pathname : '/'); }
+    Object.defineProperty(D, 'referrer', { configurable: true, get: function(){ return ref; } });
+    window.CIFRA_PAGINA = { page_location: limpia, page_referrer: ref };
+    window.CIFRA_MEDIR = location.href === limpia && D.referrer === ref;
+    // si pegan un link personalizado con el juego ya abierto, se limpia antes de que Google lo vea
+    addEventListener('popstate', function(e){ if (location.hash) { e.stopImmediatePropagation(); limpiar(); location.reload(); } }, true);
+  } catch (e) {}
+})();
 </script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+<script>
+window.CIFRA_TRACKING = { ADS_ID: 'AW-18430783545', ADS_LABEL_WA: '_GcjCJ64_9MdELngvdRE', GA4_ID: 'G-KL5ER8QJXX' };
+if (window.CIFRA_MEDIR) {
+  (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-MCB5B5JF');</script>
-<!-- End Google Tag Manager -->
-<script>
-window.CIFRA_TRACKING = { ADS_ID: 'AW-18430783545', ADS_LABEL_WA: '_GcjCJ64_9MdELngvdRE', GA4_ID: 'G-KL5ER8QJXX' };
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', window.CIFRA_TRACKING.ADS_ID);
-gtag('config', window.CIFRA_TRACKING.GA4_ID);
+})(window,document,'script','dataLayer','GTM-MCB5B5JF');
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag('set', window.CIFRA_PAGINA);
+  gtag('js', new Date());
+  gtag('config', window.CIFRA_TRACKING.ADS_ID);
+  gtag('config', window.CIFRA_TRACKING.GA4_ID);
+}
 </script>
 <meta name="description" content="Ocho preguntas para dueños de empresas de servicios. Mirá en qué paso se pierden tus consultas y llevate un mensaje listo para arreglarlo. Sin mail ni registro.">
 <link rel="canonical" href="https://cifragrowth.com/gotera/">
@@ -54,7 +71,7 @@ html{height:100%}
 body{margin:0;min-height:100%;background:var(--papel);color:var(--tinta);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 main{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);min-height:100vh;min-height:100dvh}
 #escena{background:var(--pared);position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
-#escena svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#escena>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #panel{padding:26px clamp(20px,4.4vw,68px) 40px;display:flex;flex-direction:column}
 header{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px}
 .wm{font:700 32px/1 Fraunces,Georgia,serif;color:inherit;text-decoration:none}.wm i{color:var(--rojo);font-style:normal}
@@ -68,6 +85,8 @@ button,.b{font:600 16px/1.2 Inter,sans-serif;min-height:50px;padding:14px 24px;b
 .p{background:var(--boton);color:#fff}.p:hover{background:#B92E20}
 .g{background:none;border-color:var(--line);color:var(--tinta)}.g:hover{border-color:var(--tinta)}
 :focus-visible{outline:3px solid var(--agua);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#pausa{position:absolute;top:12px;right:12px;width:44px;min-height:44px;padding:0;background:#FFFCF5;border-color:#1C1B19;color:#1C1B19}
 .fila{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .ops{display:grid;gap:10px;margin-top:20px}
 .ops button{justify-content:flex-start;text-align:left;background:var(--alto);border-color:var(--line);color:var(--tinta);border-radius:14px;min-height:56px;font-weight:500}
@@ -80,7 +99,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;heigh
 input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--rojo);border:4px solid var(--alto);box-shadow:0 1px 5px #0006}
 .ext{display:flex;justify-content:space-between;font-size:14px;color:var(--suave)}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;margin:0 0 14px;align-items:baseline}
-.bar b{font:600 22px/1 "IBM Plex Mono",monospace}.bar div{grid-column:1/-1;height:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--agua)}
+.bar b{font:600 22px/1 "IBM Plex Mono",monospace;white-space:nowrap}.bar small{font-size:14px;font-weight:500;color:var(--suave);margin-left:6px}.bar div{grid-column:1/-1;height:12px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--agua)}
 .bar.x i{background:var(--rojo)}.bar.x span{font-weight:600}
 .sec{border-top:1px solid var(--line);padding-top:22px;margin-top:24px}
 .msj{background:var(--alto);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:16px 18px;margin:12px 0;white-space:pre-line;overflow-wrap:anywhere}
@@ -95,53 +114,68 @@ footer{font-size:13.5px;color:var(--suave)}footer a{color:inherit}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe height="0" src="https://www.googletagmanager.com/ns.html?id=GTM-MCB5B5JF" style="display:none;visibility:hidden" width="0"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
 <main id="todo">
-<section id="escena" aria-label="Dibujo de una cañería: el agua son tus consultas y las goteras son las que se pierden"><svg id="v" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></section>
+<section id="escena" aria-label="Dibujo de una cañería: el agua son tus consultas y las goteras son las que se pierden"><svg id="v" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><button id="pausa" type="button"></button></section>
 <section id="panel">
 <header><a class="wm" href="https://cifragrowth.com/" aria-label="Cifra, ir a la web">cifra<i>.</i></a><span id="paso"></span></header>
 <div id="cuerpo">
 <h1>Antes de pagar más publicidad, encontrá tu gotera</h1>
+<noscript><p>Este juego necesita JavaScript. Si no podés activarlo, escribinos desde <a href="https://cifragrowth.com/">cifragrowth.com</a>.</p></noscript>
 </div>
-<footer>Tus números no salen de este navegador, salvo que nos escribas. Google Analytics registra la visita, tu rubro, si invertís y qué resultado te dio. <a href="https://cifragrowth.com/privacidad.html">Privacidad</a></footer>
+<div id="aviso" class="sr" role="status"></div>
+<footer>A Google le llegan tu visita, los botones que tocás y tres respuestas: rubro, si invertís y qué resultado te dio. Tus cantidades y tu plata no. Si abrís WhatsApp, el mensaje lleva tu resultado y lo mandás vos. <a href="https://cifragrowth.com/privacidad.html">Privacidad</a></footer>
 </section>
 </main>
 <script>
 {
-const $=i=>document.getElementById(i),SV=$('v'),C=$('cuerpo'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),SV=$('v'),C=$('cuerpo'),WEB=!!window.CIFRA_WEB;
+let quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nf=n=>Math.round(n).toLocaleString('es-AR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const ev=(n,d)=>{try{typeof gtag==='function'&&gtag('event',n,d||{})}catch(e){}};
-// ?para=Nombre personaliza la bienvenida. Solo letras, números y signos comunes; máximo 40.
-let para='';try{para=(window.CIFRA_PARA||new URLSearchParams(location.search).get('para')||'').replace(/[^\p{L}\p{N} .&'-]/gu,'').trim().slice(0,40)}catch(e){}
+// Cada evento se cuenta una sola vez por visita, aunque se juegue de nuevo o se toque dos veces.
+let YA=[];try{YA=JSON.parse(sessionStorage.getItem('gotera_eventos'))||[]}catch(e){}
+const ev=(n,d)=>{if(typeof gtag!=='function'||YA.includes(n))return;YA.push(n);try{sessionStorage.setItem('gotera_eventos',JSON.stringify(YA))}catch(e){}gtag('event',n,d||{})};
+// #para=Nombre personaliza la bienvenida. Va después del # para que el nombre no llegue al servidor.
+// Solo letras, números y signos comunes; máximo 40.
+let para='';try{para=(window.CIFRA_PARA??new URLSearchParams(location.hash.slice(1)).get('para')??'').replace(/[^\p{L}\p{N} .&'-]/gu,'').trim().slice(0,40)}catch(e){}
 
 /* ---------- datos ---------- */
 const RUB=[['Salud o estética','pacientes','paciente'],['Hogar, obra o reparaciones','clientes','cliente'],['Cursos o educación','alumnos','alumno'],['Servicios profesionales','clientes','cliente'],['Otro servicio','clientes','cliente']];
-const NS=[5,10,15,20,30,40,50,60,80,100,150,200,300];
-const ini=()=>({q:-1,rub:null,n:5,a:7,b:7,c:3,f:3,src:null,ads:null,rec:1,plata:'',tapada:false});
+const NS=[0,5,10,15,20,30,40,50,60,80,100,150,200,300];
+const ini=()=>({q:-1,rub:null,n:6,a:7,b:7,c:3,f:3,src:null,ads:null,rec:1,plata:0,tapada:false});
 let S=ini();
 const Q=[
  {k:'rub',t:'¿A qué se dedica tu empresa?',o:RUB.map(r=>r[0])},
  {k:'n',t:'¿Cuántas consultas te entran por mes?',h:'Sumá WhatsApp, llamadas, mails e Instagram. Un número aproximado alcanza.',max:NS.length-1,u:'consultas por mes',e:['Pocas','Muchas']},
  {k:'a',t:'De cada 10 consultas, ¿cuántas contestás a tiempo?',h:'Antes de que busquen a otro. Contá también las que entran de noche o el fin de semana.',max:10,u:'de cada 10',e:['Ninguna','Todas'],p:0},
  {k:'b',t:'De cada 10 que contestás, ¿a cuántas les pasás un precio o un turno?',h:'El resto queda en “te averiguo” o deja de responder antes.',max:10,u:'de cada 10',e:['Ninguna','Todas'],p:1},
- {k:'c',t:'De cada 10 que reciben el precio, ¿cuántas te compran?',max:10,u:'de cada 10',e:['Ninguna','Todas'],p:3},
- {k:'f',t:'De cada 10 que no te compran, ¿a cuántas les volvés a escribir?',h:'Un mensaje unos días después, para saber qué decidieron.',max:10,u:'de cada 10',e:['Ninguna','Todas'],p:2},
+ {k:'c',t:'De cada 10 que reciben un precio o un turno, ¿cuántas te compran?',max:10,u:'de cada 10',e:['Ninguna','Todas'],p:3},
+ {k:'f',t:'De cada 10 que ya tienen precio o turno y todavía no compraron, ¿a cuántas les volvés a escribir?',h:'Un mensaje unos días después, para saber qué decidieron.',max:10,u:'de cada 10',e:['Ninguna','Todas'],p:2},
  {k:'src',t:'¿Sabés cómo te conoció cada cliente?',o:['Sí, lo anotamos siempre','Más o menos, de memoria','La verdad, no'],p:4},
  {k:'ads',t:'¿Hoy invertís en publicidad?',o:['Sí, en Google, Instagram o Facebook','No, todavía no']}
 ];
-const cuenta=(s=S)=>{const N=NS[s.n],on=i=>s.q>=i,r=Math.round,
- con=on(2)?r(N*s.a/10):N,pre=on(3)?r(con*s.b/10):con,com=on(4)?r(pre*s.c/10):pre,cal=pre-com,vol=on(5)?r(cal*s.f/10):cal;
- return{N,con,pre,com,cal,l:[N-con,con-pre,cal-vol]}};
+// Todo se calcula en diezmilésimos de las consultas, con enteros: no se redondea hasta mostrarlo.
+// u = lo que se va en cada paso; l = lo mismo, en consultas por mes.
+const cuenta=(s=S)=>{const N=NS[s.n],on=i=>s.q>=i,a=on(2)?s.a:10,b=on(3)?s.b:10,c=on(4)?s.c:10,f=on(5)?s.f:10,
+ con=1000*a,pre=100*a*b,com=10*a*b*c,cal=pre-com,u=[1e4-con,con-pre,a*b*(10-c)*(10-f)];
+ return{N,con,pre,com,cal,u,t:u[0]+u[1]+u[2],l:u.map(x=>x*N/1e4),v:com*N/1e4}};
+// Única clasificación: la usan la pantalla, el dibujo, el mensaje de WhatsApp y Analytics.
+// Menos de 15% perdido entre los tres pasos no se marca como gotera. Es un corte propio, no un promedio del mercado.
+const PASOS=['respuesta','precio','seguimiento'];
+const clasifica=(s=S)=>{const c=cuenta({...s,q:9}),m=Math.max(...c.u),par=[0,1,2].filter(k=>c.u[k]===m);
+ if(!c.N)return{id:'sin_consultas',i:-1,par:[]};
+ if(c.t<1500)return{id:s.c<=2?'pocas_ventas':'sano',i:-1,par:[]};
+ return{id:PASOS[par[0]],i:par[0],par}};
+// Única forma de mostrar cantidades: enteros, y “menos de 1” cuando no llega a uno.
+const corto=x=>x>0&&x<1?'<1':nf(x),uno=x=>x<1.5,cuantas=(x,s,p)=>!x?`Ninguna ${s}`:x<1?`Menos de 1 ${s}`:uno(x)?`Cerca de 1 ${s}`:`Unas ${nf(x)} ${p}`;
+const total=N=>N===NS[NS.length-1]?nf(N)+' o más':nf(N),lista=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
 const GO=[
- {n:'la respuesta',c:'Sin respuesta a tiempo',d:x=>x===1?`1 consulta por mes no recibe respuesta a tiempo.`:`${nf(x)} consultas por mes no reciben respuesta a tiempo. Mientras esperan, le escriben a otro.`,
+ {n:'la respuesta',c:'Sin respuesta a tiempo',d:x=>`${cuantas(x,'consulta','consultas')} por mes no ${uno(x)?'recibe':'reciben'} respuesta a tiempo. Mientras ${uno(x)?'espera, puede':'esperan, pueden'} escribirle a otro.`,
   t:'Poné una respuesta automática en WhatsApp Business. Avisa que leíste, dice cuándo contestás y te adelanta los datos que necesitás.',
   m:'¡Hola! Gracias por escribirnos. Te respondemos hoy mismo en horario de atención.\nPara ir ganando tiempo, contanos:\n1. Qué necesitás\n2. En qué zona estás\n3. Para cuándo'},
- {n:'el precio',c:'Sin precio ni turno',d:x=>x===1?`1 persona por mes te escribe, la atendés y no se lleva ni un precio ni un turno.`:`${nf(x)} personas por mes te escriben, las atendés y no se llevan ni un precio ni un turno.`,
+ {n:'el precio',c:'Sin precio ni turno',d:x=>`${cuantas(x,'persona','personas')} por mes te ${uno(x)?'escribe, la atendés y no se lleva':'escriben, las atendés y no se llevan'} ni un precio ni un turno.`,
   t:'Contestá siempre con un “desde” y una propuesta concreta de día. Así la charla avanza aunque falte el presupuesto exacto.',
   m:'Por lo que me contás, el trabajo arranca desde $____. El precio final depende de ____.\n¿Te queda bien que lo veamos el ____ a las ____ o preferís el ____?'},
- {n:'el seguimiento',c:'Con precio y sin seguimiento',d:x=>x===1?`1 persona por mes recibe tu precio, no compra y nadie le vuelve a escribir.`:`${nf(x)} personas por mes reciben tu precio, no compran y nadie les vuelve a escribir.`,
+ {n:'el seguimiento',c:'Con precio y sin seguimiento',d:x=>`${cuantas(x,'persona','personas')} por mes ${uno(x)?'recibe tu precio, no compra y nadie le':'reciben tu precio, no compran y nadie les'} vuelve a escribir.`,
   t:'Agendá un mensaje para dos días después de cada presupuesto. Uno solo, corto y fácil de contestar.',
   m:'Hola, ¿cómo estás? Te escribo por el presupuesto que te pasé.\n¿Pudiste verlo? Si algo no te cierra, decime qué y lo vemos.\nSi lo dejaste para más adelante, avisame y te escribo cuando te quede bien.'}];
 
@@ -161,15 +195,14 @@ const punto=(x,y,s,o)=>{const t=o.t,bob=sn(t*5.2)*3,lh=o.L,rh=o.R,st=o.step,bl=(
  return`<g transform="translate(${x} ${y}) scale(${s}) translate(0 -158)">${foot(-1,0)+foot(1,3.14)}<g transform="translate(0 ${bob})">${L(arm(-92,lh,.8)+arm(92,rh,-.6),INK,15)}<circle r="100" fill="${RED}"/><path d="M96 -26A100 100 0 0 1 -30 95A112 112 0 0 0 96 -26Z" opacity=".12"/>${L('M-99 -18H-70M70 -18H99',INK,7)+L('M-6 -20Q0 -25 6 -20',INK,8)+eye(-36)+eye(36)}${o.triste?L('M-24 52Q0 38 24 52',INK,8):`<path d="M-26 38Q0 48 26 38Q18 ${60+o.op*14} 0 ${60+o.op*14}Q-18 ${60+o.op*14} -26 38Z" fill="#5a1410" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/>`}
  <path d="M-84 -62Q-72 -128 0 -130Q72 -128 84 -62Q0 -86 -84 -62Z" fill="${YE}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M-90 -58Q0 -92 90 -58" stroke="${INK}" stroke-width="13" fill="none" stroke-linecap="round"/>
  ${llave+hand(lh)+hand(rh)}</g></g>`};
-const balde=(x,niv,num,txt,hot)=>{const h=80*cl(niv);return`<g transform="translate(${x} ${PISO})"><ellipse cy="3" rx="62" ry="9" opacity=".16"/><path d="M-52 -92H52L40 0H-40Z" fill="${CA}"/><clipPath id="b${x}"><path d="M-52 -92H52L40 0H-40Z"/></clipPath><g clip-path="url(#b${x})"><rect x="-60" y="${-h}" width="120" height="${h+2}" fill="${AG}"/>${h>2?`<rect x="-60" y="${-h}" width="120" height="6" fill="${AG2}"/>`:''}<path d="M26 -92H60V0H18Z" opacity=".1"/></g><path d="M-52 -92H52L40 0H-40Z" fill="none" stroke="${hot?RED:INK}" stroke-width="${hot?8:5}" stroke-linejoin="round"/>${num==null?'':`<rect x="-34" y="-66" width="68" height="40" rx="20" fill="${hot?RED:WH}" stroke="${INK}" stroke-width="4"/>`+T(0,-37,nf(num),26,{m:1,c:hot?'#fff':INK})}</g>`+T(x,PISO+40,txt,20)};
+const balde=(x,niv,num,txt,hot)=>{const h=80*cl(niv);return`<g transform="translate(${x} ${PISO})"><ellipse cy="3" rx="62" ry="9" opacity=".16"/><path d="M-52 -92H52L40 0H-40Z" fill="${CA}"/><clipPath id="b${x}"><path d="M-52 -92H52L40 0H-40Z"/></clipPath><g clip-path="url(#b${x})"><rect x="-60" y="${-h}" width="120" height="${h+2}" fill="${AG}"/>${h>2?`<rect x="-60" y="${-h}" width="120" height="6" fill="${AG2}"/>`:''}<path d="M26 -92H60V0H18Z" opacity=".1"/></g><path d="M-52 -92H52L40 0H-40Z" fill="none" stroke="${hot?RED:INK}" stroke-width="${hot?8:5}" stroke-linejoin="round"/>${num==null?'':`<rect x="-34" y="-66" width="68" height="40" rx="20" fill="${hot?RED:WH}" stroke="${INK}" stroke-width="4"/>`+T(0,-37,num,26,{m:1,c:hot?'#fff':INK})}</g>`+T(x,PISO+40,txt,20)};
 const W={w:[1,1,1,1],l:[.3,.3,.3],b:[.35,.3,.4],k:.35,x:300,tap:0},gotas=[];let deuda=[0,0,0],t0=performance.now(),T0=0,fase=0;
-const meta=()=>{const c=cuenta(),q=S.q,intro=q<0;
+const meta=()=>{const c=cuenta(),q=S.q,intro=q<0,fin=q>=Q.length,v=c.N?1e-4:0;
  if(intro)return{w:[1,.75,.5,.3],l:[.3,.25,.3],b:[.35,.3,.4],k:.35,x:300,c};
- const top=mayor(c),r=S.tapada&&top>=0?S.rec/10:0,l=c.l.map((v,i)=>v/c.N*(i===top?1-r:1)),vis=[q>=2,q>=3,q>=5];
+ const top=fin?clasifica().i:-1,r=S.tapada&&top>=0?S.rec/10:0,l=c.u.map((x,i)=>v*x*(i===top?1-r:1)),vis=[q>=2,q>=3,q>=5];
  // en el resultado Punto se para al lado de la gotera más grande
- const p=q>=Q.length?(top<0?3:top):Q[q].p,x=p===4?GR?300:301:p===3?GR?700:511:p==null?301:GR?J[p][0]:J[p][0]+(p===0?105:-105);
- return{w:[1,c.con/c.N,c.pre/c.N,c.com/c.N],l:l.map((v,i)=>vis[i]?v:0),b:l.map((v,i)=>vis[i]?v:0),k:q>=4?(c.com+(r?c.l[top]*r:0))/c.N:0,x,c,vis,top:q>=Q.length?top:-1}};
-const mayor=c=>{const m=Math.max(...c.l),s=c.l[0]+c.l[1]+c.l[2];return s/c.N<.15?-1:c.l.indexOf(m)};
+ const p=fin?(top<0?3:top):Q[q].p,x=p===4?GR?300:301:p===3?GR?700:511:p==null?301:GR?J[p][0]:J[p][0]+(p===0?105:-105);
+ const lv=l.map((x,i)=>vis[i]?x:0);return{w:[1e4,c.con,c.pre,c.com].map(x=>v*x),l:lv,b:lv,k:q>=4?v*(c.com+(r?c.u[top]*r:0)):0,x,c,vis,top}};
 const fondo=()=>{const y=PISO-8;return`<defs><pattern id="lad" width="84" height="132" patternUnits="userSpaceOnUse"><path d="M3 3H81V63H3ZM-39 69H39V129H-39ZM45 69H123V129H45Z" fill="none" stroke="var(--pared2)" stroke-width="3" stroke-linejoin="round"/></pattern></defs><rect x="-1200" y="-600" width="3300" height="${y+600}" fill="url(#lad)"/><rect x="-1200" y="${y}" width="3300" height="1400" fill="var(--piso)"/><rect x="-1200" y="${y}" width="3300" height="6" fill="${INK}"/>`};
 SV.innerHTML='<g id="fon"></g><g id="din"></g>';const DIN=$('din');
 const dibuja=(t,dt)=>{const m=meta(),e=quieto?1:1-Math.exp(-dt*5),g=(o,k,v)=>o[k]+=(v-o[k])*e;
@@ -179,10 +212,10 @@ const dibuja=(t,dt)=>{const m=meta(),e=quieto?1:1-Math.exp(-dt*5),g=(o,k,v)=>o[k
  if(!quieto)for(let i=0;i<3;i++){if(W.l[i]>.012){deuda[i]+=dt*(.8+W.l[i]*22);while(deuda[i]>1){deuda[i]--;gotas.push([i,J[i][0]+(Math.random()-.5)*14,J[i][1]+26,40+Math.random()*50])}}}
  for(let i=gotas.length;i--;){const d=gotas[i];d[3]+=1050*dt;d[2]+=d[3]*dt;if(d[2]>PISO-26-60*cl(W.b[d[0]]))gotas.splice(i,1)}
  const c=m.c,q=S.q,V=m.vis||[],fin=q>=Q.length;let s='';
- s+=L(CAN.join(''),INK,50)+L(CAN.join(''),CA,40)+CAN.map((d,i)=>L(d,AG,Math.max(3,W.w[i]*30))).join('')+CAN.map((d,i)=>L(d,AG2,Math.max(1.5,W.w[i]*7),`stroke-dasharray="26 44" stroke-dashoffset="${-t*120}"`)).join('');
+ s+=L(CAN.join(''),INK,50)+L(CAN.join(''),CA,40)+CAN.map((d,i)=>W.w[i]<.004?'':L(d,AG,Math.max(3,W.w[i]*30))).join('')+CAN.map((d,i)=>W.w[i]<.004?'':L(d,AG2,Math.max(1.5,W.w[i]*7),`stroke-dasharray="26 44" stroke-dashoffset="${-t*120}"`)).join('');
  // canilla de entrada
  const y0=J[0][1];s+=`<path d="M22 ${y0-42}H78V${y0+42}H22Z" fill="${YE}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`+L(`M50 ${y0-42}V${y0-72}M22 ${y0-76}H78`,INK,9);
- if(q<1)s+=T(16,y0+72,'Consultas',20,{a:'start',w:700});else s+=T(50,y0+80,nf(c.N),34,{m:1})+T(16,y0+106,'consultas',19,{a:'start'});
+ if(q<1)s+=T(16,y0+72,'Consultas',20,{a:'start',w:700});else s+=T(50,y0+80,nf(c.N)+(S.n===NS.length-1?'+':''),34,{m:1})+T(16,y0+106,'consultas',19,{a:'start'});
  // medidor: de dónde vienen
  if(q>=6||q<0){const ok=S.src===0,mm=S.src===1;s+=`<circle cx="300" cy="${y0}" r="37" fill="${WH}" stroke="${INK}" stroke-width="6"/>`+(q<0||S.src==null||S.src===2?T(300,y0+14,'?',40,{w:700,c:RED}):L(`M300 ${y0+8}L${300+(ok?17:sn(t*7)*12)} ${y0-17}`,RED,7)+`<circle cx="300" cy="${y0+8}" r="6" fill="${INK}"/>`)+(q===6||fin?T(348,y0+7,ok?'Sabés de dónde vienen':mm?'Origen: a ojo':'Origen: no se sabe',20,{a:'start'}):'')}
  s+=gotas.map(d=>`<path d="M${d[1]} ${d[2]-20}Q${d[1]+15} ${d[2]} ${d[1]} ${d[2]+9}Q${d[1]-15} ${d[2]} ${d[1]} ${d[2]-20}Z" fill="${AG}" stroke="${INK}" stroke-width="2.5"/>`).join('');
@@ -193,17 +226,19 @@ const dibuja=(t,dt)=>{const m=meta(),e=quieto?1:1-Math.exp(-dt*5),g=(o,k,v)=>o[k
  // tanque
  const h=136*cl(W.k);s+=`<g><ellipse cx="790" cy="${PISO+3}" rx="92" ry="10" opacity=".16"/><rect x="704" y="${TQ}" width="172" height="146" rx="14" fill="${CA}"/><clipPath id="tq"><rect x="704" y="${TQ}" width="172" height="146" rx="14"/></clipPath><g clip-path="url(#tq)"><rect x="700" y="${PISO-h}" width="180" height="${h}" fill="${AG}"/><rect x="700" y="${PISO-h}" width="180" height="${h>1?7:0}" fill="${AG2}"/><rect x="842" y="${TQ}" width="40" height="146" opacity=".1"/></g><rect x="704" y="${TQ}" width="172" height="146" rx="14" fill="none" stroke="${INK}" stroke-width="6"/></g>`;
  const gan=fin&&S.tapada&&m.top>=0?recup(c,m.top):0,rub=RUB[S.rub==null?1:S.rub];
- if(q>=4){s+=`<rect x="742" y="${TQ+44}" width="96" height="54" rx="27" fill="${WH}" stroke="${INK}" stroke-width="4"/>`+T(790,TQ+81,nf(c.com),32,{m:1});if(gan)s+=T(846,TQ-16,'+'+nf(gan),34,{m:1,c:RED})}
+ if(q>=4){s+=`<rect x="742" y="${TQ+44}" width="96" height="54" rx="27" fill="${WH}" stroke="${INK}" stroke-width="4"/>`+T(790,TQ+81,corto(c.v),32,{m:1});if(gan)s+=T(846,TQ-16,'+'+corto(gan),34,{m:1,c:RED})}
  s+=T(790,PISO+40,rub[1][0].toUpperCase()+rub[1].slice(1),20,{w:700});
- const sano=fin&&m.top<0,hola=q<0||sano||S.tapada;
- const pj=punto(W.x,GR?ALTO-22:PISO+12,GR?.74:.5,{t:quieto?.5:t,step:fase,look:cam?[dx>0?9:-9,0]:q<0?[6,2]:[GR?0:Math.abs(m.x-301)<3&&Q[q]?.p!==1?-7:7,-8],L:GR?[-146,cam?40:64]:[-106,62],R:[GR?142:104,-52+(hola&&!quieto?sn(t*9)*22:0)],giro:-20,op:hola?1:.4,triste:fin&&m.top>=0&&!S.tapada});
+ const sano=fin&&m.top<0&&c.N,hola=q<0||sano||S.tapada;
+ const pj=punto(W.x,GR?ALTO-22:PISO+12,GR?.74:.5,{t:quieto?.5:t,step:fase,look:cam?[dx>0?9:-9,0]:q<0?[6,2]:[GR?0:Math.abs(m.x-301)<3&&Q[q]?.p!==1?-7:7,-8],L:GR?[-146,cam?40:64]:[-106,62],R:[GR?142:104,-52+(hola&&!quieto?sn(t*9)*22:0)],giro:-20,op:hola?1:.4,triste:fin&&!sano&&!S.tapada});
  if(!GR)s+=pj;
- J.forEach(([x],i)=>{s+=balde(x,W.b[i],V[i]?Math.round(c.l[i]-(m.top===i?gan:0)):null,['Sin respuesta','Sin precio','Sin seguimiento'][i],m.top===i&&!S.tapada)});
+ J.forEach(([x],i)=>{s+=balde(x,W.b[i],V[i]?corto(c.l[i]-(m.top===i?gan:0)):null,['Sin respuesta','Sin precio','Sin seguimiento'][i],m.top===i&&!S.tapada)});
  if(GR)s+=pj;
  DIN.innerHTML=s};
-const recup=(c,i)=>Math.round(c.l[i]*S.rec/10);
-const cuadro=n=>{const t=(n-t0)/1000,dt=Math.min(.05,t-T0);T0=t;if(!document.hidden)dibuja(t,dt);if(!quieto)requestAnimationFrame(cuadro)};
+const recup=(c,i)=>c.l[i]*S.rec/10;
+let raf=0;const cuadro=n=>{const t=(n-t0)/1000,dt=Math.min(.05,Math.max(0,t-T0));T0=t;if(!document.hidden)dibuja(t,dt);if(!quieto)raf=requestAnimationFrame(cuadro)};
 const refresca=()=>{if(quieto)dibuja(.5,.05)};
+const PA=$('pausa'),rotulo=()=>{PA.setAttribute('aria-label',quieto?'Mover el dibujo':'Pausar el dibujo');PA.innerHTML=`<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="${quieto?'M4 2L16 9L4 16Z':'M3 2H7V16H3ZM11 2H15V16H11Z'}" fill="currentColor"/></svg>`};
+PA.onclick=()=>{quieto=!quieto;cancelAnimationFrame(raf);gotas.length=0;rotulo();quieto?refresca():raf=requestAnimationFrame(cuadro)};rotulo();
 // La cañería se estira para llenar la escena. Si sobra alto, Punto pasa adelante y crece.
 const encuadre=()=>{const r=SV.getBoundingClientRect();if(!r.width)return;ALTO=cl(900*r.height/r.width,600,1500);GR=ALTO>860;PISO=ALTO-(GR?330:62);const y0=GR?170:118,y2=PISO-212,y1=(y0+y2)/2;
  J=[[196,y0],[406,y1],[616,y2]];TQ=PISO-146;CAN=[`M66 ${y0}H196`,`M196 ${y0}H300V${y1}H406`,`M406 ${y1}H510V${y2}H616`,`M616 ${y2}H790V${TQ-4}`];gotas.length=0;
@@ -212,10 +247,16 @@ encuadre();const ro=new ResizeObserver(encuadre);ro.observe(SV);
 
 /* ---------- panel ---------- */
 const NUM='NTQ5MTE3ODE3MzI0Nw==';
-const wa=(id,tx,n)=>{const a=$(id),f=()=>a.href='https://wa.me/'+atob(NUM)+'?text='+encodeURIComponent(tx());for(const e of['pointerenter','focus','touchstart','click'])a.addEventListener(e,f,{passive:true});a.addEventListener('click',()=>{ev('gotera_whatsapp',{resultado:n});ev('click_whatsapp',{origen:'gotera'});const k=window.CIFRA_TRACKING;if(k&&k.ADS_LABEL_WA)ev('conversion',{send_to:k.ADS_ID+'/'+k.ADS_LABEL_WA})})};
-const copiar=(id,tx)=>$(id).addEventListener('click',async e=>{const b=e.currentTarget,o=b.textContent;let ok=false;try{await navigator.clipboard.writeText(tx());ok=true}catch(_){}b.textContent=ok?'Copiado':'Mantené apretado el texto para copiarlo';setTimeout(()=>b.textContent=o,2400)});
+// En la web es un botón: un link con el texto adentro quedaría a la vista de la medición automática de clics.
+// En la vista previa es un link, porque ahí no se puede abrir otra ventana desde el código.
+const wa=(id,tx,n)=>{const a=$(id),u=()=>'https://wa.me/'+atob(NUM)+'?text='+encodeURIComponent(tx());
+ if(WEB)a.addEventListener('click',()=>{const w=window.open('','_blank');if(w){w.opener=null;w.location.replace(u())}else location.href=u()});
+ else for(const e of['pointerenter','focus','touchstart','click'])a.addEventListener(e,()=>a.href=u(),{passive:true});
+ a.addEventListener('click',()=>{ev('gotera_whatsapp',{resultado:n});ev('click_whatsapp',{origen:'gotera'});const k=window.CIFRA_TRACKING;if(k&&k.ADS_LABEL_WA)ev('conversion',{send_to:k.ADS_ID+'/'+k.ADS_LABEL_WA})})};
+const copiar=(id,tx,listo)=>$(id).addEventListener('click',async e=>{const b=e.currentTarget,o=b.dataset.o||=b.textContent;let ok=false;try{await navigator.clipboard.writeText(tx());ok=true}catch(_){}
+ b.textContent=$('aviso').textContent=ok?'Copiado':'No se pudo copiar. Seleccioná el texto a mano.';if(ok)listo();setTimeout(()=>{b.textContent=o;$('aviso').textContent=''},2600)});
 // si nadie llega a un paso, no se pregunta por los que siguen
-const aplica=q=>{const c=cuenta({...S,q:9});return!(q===3&&!c.con||q===4&&!c.pre||q===5&&!c.cal)};
+const aplica=q=>{const c=cuenta({...S,q:9});return!(q>1&&q<6&&!c.N||q===3&&!c.con||q===4&&!c.pre||q===5&&!c.cal)};
 const salto=(q,d)=>{do q+=d;while(q>=0&&q<Q.length&&!aplica(q));return q};
 const ir=(q,foco=true)=>{S.q=q;$('todo').classList.toggle('fin',q>=Q.length);if(q<0)portada();else if(q<Q.length)pregunta();else resultado();refresca();if(foco){scrollTo(0,0);const t=C.querySelector('h1,h2');t.tabIndex=-1;t.focus({preventScroll:true})}};
 const portada=()=>{$('paso').textContent='';C.innerHTML=`${para?`<p class="s" id="hola"></p>`:''}<h1>Antes de pagar más publicidad, encontrá tu gotera</h1><p>El agua son las consultas que te llegan. Contestá ocho preguntas y Punto te muestra en qué paso se te están yendo.</p><div class="fila"><button class="p" id="ya">Buscar mi gotera</button></div><p class="s" style="margin-top:16px">No pide mail ni registro.</p>`;
@@ -226,32 +267,43 @@ const pregunta=()=>{const q=Q[S.q];$('paso').textContent=`${S.q+1} de ${Q.length
  else h+=`<div class="num"><b id="nn"></b><span>${q.u}</span></div><input type="range" id="r-${q.k}" min="0" max="${q.max}" step="1" value="${S[q.k]}" aria-labelledby="tq2"><div class="ext"><span>${q.e[0]}</span><span>${q.e[1]}</span></div>`;
  h+=`<div class="fila">${q.o?'':'<button class="p" id="sig">Seguir</button>'}<button class="g" id="atr">Volver</button></div>`;C.innerHTML=h;
  $('atr').onclick=()=>ir(salto(S.q,-1));
- const sig=()=>{const n=salto(S.q,1);if(n===Q.length){const c=cuenta({...S,q:n});ev('gotera_fin',{resultado:['respuesta','precio','seguimiento'][mayor(c)]||(c.com/c.pre<=.2?'pocas_ventas':'sano'),invierte:S.ads===0?'si':'no',rubro:RUB[S.rub][0]})}ir(n)};
+ const sig=()=>{const n=salto(S.q,1);if(n===Q.length){const k=clasifica();ev('gotera_fin',{resultado:k.id,empate:k.par.length>1?'si':'no',invierte:S.ads===0?'si':'no',rubro:RUB[S.rub][0]})}ir(n)};
  if(q.o)C.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{S[q.k]=+b.dataset.i;C.querySelectorAll('.ops button').forEach(x=>x.setAttribute('aria-pressed',x===b));C.querySelectorAll('button').forEach(x=>x.disabled=true);refresca();setTimeout(sig,q.k==='src'&&!quieto?900:180)});
  else{const r=$('r-'+q.k),p=()=>{S[q.k]=+r.value;const v=q.k==='n'?NS[S.n]+(S.n===q.max?'+':''):S[q.k];$('nn').textContent=v;r.setAttribute('aria-valuetext',v+' '+q.u);r.style.setProperty('--v',S[q.k]/q.max*100+'%');refresca()};r.oninput=p;p();$('sig').onclick=sig}};
-const plata=()=>+String(S.plata).replace(/\D/g,'')||0;
-const resultado=()=>{const c=cuenta(),i=mayor(c),s=i<0,g=s?null:GO[i],tot=c.l[0]+c.l[1]+c.l[2],rub=RUB[S.rub??1],inv=S.ads===0,pct=tot/c.N,pocos=s&&c.com/c.pre<=.2;
+// Acepta 1250, 1.250, 1.250,50 y $ 1.250. Los centavos se descartan. Devuelve NaN si no es un número.
+const pesos=t=>{t=String(t).replace(/[\s$]/g,'').replace(/[.,]$/,'');if(!t)return 0;if(!/^(\d{1,3}([.,]\d{3})+|\d+)([.,]\d{1,2})?$/.test(t))return NaN;const n=+t.replace(/[.,]\d{1,2}$/,'').replace(/\D/g,'');return n<1e11?n:NaN};
+const resultado=()=>{const c=cuenta(),k=clasifica(),i=k.i,s=i<0,g=s?null:GO[i],vacia=!c.N,pocos=k.id==='pocas_ventas',tot=c.l[0]+c.l[1]+c.l[2],venden=S.c?'compran pocos':'no te compran',rub=RUB[S.rub??1],inv=S.ads===0,par=k.par.slice(1).map(x=>GO[x].n);
  $('paso').textContent='Tu resultado';
- const pub=pocos?['¿Más publicidad ahora? Primero mirá quién te escribe','Contestás, pasás precio y hacés seguimiento, pero compran pocos. Puede que te escriba gente que busca otra cosa o que el precio no les cierre. Traer más de lo mismo no lo resuelve.']:s?['¿Más publicidad ahora? Puede servirte','Tus consultas avanzan bien. Si querés crecer, lo que falta es que te lleguen más.']:pct>=.3?['¿Más publicidad ahora? Todavía no','Cada consulta nueva pasaría por la misma gotera. Tapala primero y después invertí.']:['¿Más publicidad ahora? Primero tapá esta','Es una pérdida chica y se arregla rápido. Con eso resuelto, tiene más sentido invertir.'];
- let h=`<h1 style="font-size:clamp(32px,3.7vw,50px)">${pocos?'Tu cañería no pierde, pero compran pocos':s?'Tu cañería está sana':'Tu gotera está en '+g.n}</h1><p>${s?`De ${nf(c.N)} consultas por mes, ${tot?`solo ${nf(tot)} se ${tot===1?'queda':'quedan'} en el camino`:'ninguna se queda en el camino'} por falta de respuesta, precio o seguimiento.`:g.d(c.l[i])}</p>`;
- h+=`<div style="margin-top:22px">${GO.map((x,k)=>`<div class="bar ${k===i?'x':''}"><span>${x.c}</span><b>${nf(c.l[k])}</b><div><i style="width:${c.l[k]/c.N*100}%"></i></div></div>`).join('')}<p class="s">Sobre ${nf(c.N)} consultas por mes, según tus respuestas.</p></div>`;
- if(!s)h+=`<div class="sec"><h3>¿Y si recuperás algunas?</h3><p class="s">Elegí cuántas de cada 10 terminarían comprando si tapás esta gotera. Es un supuesto tuyo, no una promesa.${c.com?` Para comparar: hoy compran ${nf(c.com)} de tus ${nf(c.N)} consultas.`:''}</p><div class="num" style="margin-top:8px"><b id="rn" style="font-size:44px"></b><span>de cada 10</span></div><input type="range" id="rec" min="1" max="5" step="1" value="${S.rec}" aria-label="Cuántas recuperás de cada 10">
- <label for="plata">¿Cuánto te deja una venta, en promedio? <span class="s" style="font-weight:400">Opcional</span></label><div class="plata"><span>$</span><input id="plata" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="0"></div><p id="cuenta" aria-live="polite"></p><button class="g" id="tapar"></button></div>
+ const pub=vacia?['¿Publicidad ahora? Primero, los números','Puede ser una forma de que empiecen a llegar consultas. Antes de poner plata, definí qué ofrecés, a quién y cuánto te deja cada venta.']
+  :pocos?['¿Más publicidad ahora? Primero mirá quién te escribe',`Contestás, pasás precio y hacés seguimiento, pero ${venden}. Puede que te escriba gente que busca otra cosa o que el precio no les cierre. Traer más de lo mismo no lo resuelve.`]
+  :s?['¿Más publicidad ahora? Puede servirte','Tus consultas avanzan bien. Antes de invertir más, fijate si tenés lugar para atender más gente y si cada venta te deja margen.']
+  :c.t>=3000?['¿Más publicidad ahora? Todavía no','Cada consulta nueva pasaría por la misma gotera. Conviene taparla primero y después invertir.']
+  :['¿Más publicidad ahora? Primero tapá esta','Es una pérdida chica, pero cada consulta nueva también pasaría por ahí. Con eso resuelto vas a ver mejor si te conviene invertir más.'];
+ const tit=vacia?'Todavía no hay agua en la cañería':pocos?(tot?'Perdés poca agua, pero ':'Tu cañería no pierde, pero ')+venden:s?(tot?'Tu cañería pierde poco':'Tu cañería está sana'):'Tu gotera está en '+g.n;
+ const baja=vacia?'Sin consultas no se puede ver por dónde se pierden. Primero hace falta que lleguen.':s?`De ${total(c.N)} consultas por mes, ${tot?`${cuantas(tot,'','').trim().toLowerCase()} se ${uno(tot)?'queda':'quedan'}`:'ninguna se queda'} en el camino por falta de respuesta, precio o seguimiento.`:g.d(c.l[i])+(par.length?` Está pareja con ${lista(par)}: empezá por ${g.n}, que viene antes.`:'');
+ let h=`<h1 style="font-size:clamp(32px,3.7vw,50px)">${tit}</h1><p>${baja}</p>`;
+ if(!vacia)h+=`<div style="margin-top:22px">${GO.map((x,n)=>`<div class="bar ${k.par.includes(n)?'x':''}"><span>${x.c}</span><b>${esc(corto(c.l[n]))}<small>${nf(c.u[n]/100)}%</small></b><div><i style="width:${c.u[n]/100}%"></i></div></div>`).join('')}<p class="s">Es una estimación redondeada sobre ${total(c.N)} consultas por mes, según tus respuestas.${S.n===NS.length-1?` Calculamos con ${nf(c.N)}: si te entran más, los porcentajes son los mismos.`:c.N<=10?' Con pocas consultas, una más o una menos cambia bastante el resultado.':''} Una consulta que se va no siempre era una venta.</p></div>`;
+ if(!s)h+=`<div class="sec"><h3>¿Y si recuperás algunas?</h3><p class="s">Elegí cuántas de cada 10 terminarían comprando si tapás esta gotera. Es un supuesto tuyo, no una promesa.${c.v?` Para comparar: hoy ${uno(c.v)?'compra':'compran'} ${cuantas(c.v,'','').trim().toLowerCase()} de tus ${total(c.N)} consultas.`:''}</p><div class="num" style="margin-top:8px"><b id="rn" style="font-size:44px"></b><span>de cada 10</span></div><input type="range" id="rec" min="1" max="5" step="1" value="${S.rec}" aria-label="Cuántas recuperás de cada 10">
+ <label for="plata">¿Qué margen te deja una venta, más o menos? <span class="s" style="font-weight:400">Opcional</span></label><div class="plata"><span>$</span><input id="plata" inputmode="decimal" autocomplete="off" maxlength="18" placeholder="0" aria-describedby="malo"></div><p class="s" id="malo" style="margin-top:6px" hidden>Escribí solo el número, en pesos. Por ejemplo: 25.000</p><p id="cuenta" aria-live="polite"></p><button class="g" id="tapar"></button></div>
  <div class="sec"><h3>Para hacer esta semana, sin gastar</h3><p>${g.t}</p><div class="msj" id="msj">${esc(g.m)}</div><button class="g" id="cop">Copiar mensaje</button></div>`;
  if(S.src!==0)h+=`<div class="sec"><h3>${s?'Un ajuste para hacer esta semana':'Y una segunda, más silenciosa'}</h3><p>${S.src===1?'Sabés a medias':'No sabés'} de dónde viene cada cliente, así que no podés comparar qué te conviene pagar. Preguntá “¿cómo nos conociste?” en cada consulta y anotá la respuesta.</p></div>`;
- h+=`<div class="sec"><h2 style="font-size:28px">${pub[0]}</h2><p>${pub[1]}</p><p>${inv?'Como ya estás invirtiendo, conviene mirar en qué se va esa plata. Te revisamos la cuenta sin cargo: los 3 problemas más importantes y una llamada de 20 minutos, en 3 días hábiles desde que nos das acceso.':'Si querés, lo charlamos 15 minutos y vemos si te conviene empezar.'}</p><div class="fila"><a class="b p" id="wa" href="https://cifragrowth.com/#contacto" target="_blank" rel="noopener">${inv?'Pedí tu análisis sin cargo':'Coordinar una charla'}</a><button class="g" id="otra">Empezar de nuevo</button></div><p class="s" style="margin-top:14px">Se abre WhatsApp con tu resultado escrito. Podés cambiarlo antes de mandarlo.</p></div>
+ const bot=inv?'Pedí tu análisis sin cargo':'Coordinar una charla';
+ h+=`<div class="sec"><h2 style="font-size:28px">${pub[0]}</h2><p>${pub[1]}</p><p>${inv?'Como ya estás invirtiendo, conviene mirar en qué se va esa plata. Te revisamos la cuenta sin cargo: los 3 problemas más importantes y una llamada de 20 minutos, en 3 días hábiles desde que nos das acceso. Hacemos hasta 3 por semana.':'Si querés, lo charlamos 15 minutos y vemos si te conviene empezar.'}</p><div class="fila">${WEB?`<button class="p" id="wa">${bot}</button>`:`<a class="b p" id="wa" href="https://cifragrowth.com/#contacto" target="_blank" rel="noopener">${bot}</a>`}<button class="g" id="otra">Empezar de nuevo</button></div><p class="s" style="margin-top:14px">Se abre WhatsApp con tu resultado escrito. Podés cambiarlo antes de mandarlo.</p></div>
  <div class="sec"><h3>¿Conocés a alguien con el caño roto?</h3><div class="fila" style="margin-top:12px"><button class="g" id="pasar">Copiar el link para pasarlo</button></div></div>`;
  C.innerHTML=h;
- const nom=pocos?'pocas_ventas':s?'sano':['respuesta','precio','seguimiento'][i];
- wa('wa',()=>`Hola, hice La Gotera de Cifra${para?' ('+para+')':''}. ${pocos?`Me dio que no pierdo consultas pero compran pocos: ${nf(c.com)} de ${nf(c.N)} por mes`:s?`Me dio que mi cañería está sana, con ${nf(c.N)} consultas por mes`:`Mi gotera está en ${g.n}: de ${nf(c.N)} consultas por mes, ${nf(c.l[i])} se me van ahí`}. ${inv?'Ya invierto en publicidad y quiero pedir el análisis sin cargo.':'Todavía no invierto en publicidad y quiero coordinar una charla.'}`,nom);
- copiar('pasar',()=>'https://cifragrowth.com/gotera/?utm_source=recomendado&utm_medium=link&utm_campaign=gotera');$('pasar').addEventListener('click',()=>ev('gotera_compartir'));
+ wa('wa',()=>`Hola, hice La Gotera de Cifra${para?' ('+para+')':''}. ${vacia?'Todavía no me llegan consultas':pocos?`Me dio que ${tot?'pierdo pocas':'no pierdo'} consultas pero ${S.c?'compran pocos':'no me compran'}: ${cuantas(c.v,'','').trim().toLowerCase()} de ${total(c.N)} por mes`:s?`Me dio que mi cañería ${tot?'pierde poco':'está sana'}, con ${total(c.N)} consultas por mes`:`Mi gotera más grande está en ${g.n}${par.length?` (pareja con ${lista(par)})`:''}: de ${total(c.N)} consultas por mes, ${cuantas(c.l[i],'','').trim().toLowerCase()} se me ${uno(c.l[i])?'va':'van'} ahí`}. ${inv?'Ya invierto en publicidad y quiero pedir el análisis sin cargo.':'Todavía no invierto en publicidad y quiero coordinar una charla.'}`,k.id);
+ copiar('pasar',()=>'https://cifragrowth.com/gotera/?utm_source=recomendado&utm_medium=link&utm_campaign=gotera',()=>ev('gotera_compartir'));
  $('otra').onclick=()=>{S=ini();ir(-1)};
- if(!s){copiar('cop',()=>g.m);$('cop').addEventListener('click',()=>ev('gotera_copiar_mensaje',{resultado:nom}));const r=$('rec'),pl=$('plata');
-  const p=()=>{S.rec=+r.value;$('rn').textContent=S.rec;r.style.setProperty('--v',(S.rec-1)/4*100+'%');const n=recup(c,i),v=plata();pl.value=v?nf(v):'';
-   $('cuenta').innerHTML=n?`Serían <b>${nf(n)}</b> ${n===1?rub[2]+' más':rub[1]+' más'} por mes${v?`, unos <b>$ ${nf(n*v)}</b>`:''}.`:'Con ese número no llega a sumar una venta por mes. Probá con más, o empezá por traer más consultas.';$('tapar').textContent=S.tapada?'Volver a abrirla':'Tapar la gotera';refresca()};
-  r.oninput=()=>{S.tapada=true;p()};pl.oninput=()=>{S.plata=pl.value.replace(/\D/g,'').slice(0,10);p()};$('tapar').onclick=()=>{S.tapada=!S.tapada;p();if(innerWidth<=820&&S.tapada)scrollTo({top:0,behavior:quieto?'auto':'smooth'})};p()}};
+ if(!s){copiar('cop',()=>g.m,()=>ev('gotera_copiar_mensaje',{resultado:k.id}));const r=$('rec'),pl=$('plata');pl.value=S.plata?nf(S.plata):'';
+  const p=()=>{S.rec=+r.value;$('rn').textContent=S.rec;r.setAttribute('aria-valuetext',S.rec+' de cada 10');r.style.setProperty('--v',(S.rec-1)/4*100+'%');
+   const x=recup(c,i),v=S.plata,anio=x<1,n=Math.round(anio?x*12:x),m=v?`, con un margen estimado de <b>$\u00a0${nf(n*v)}</b>${anio?' al año':''}`:'';
+   $('cuenta').innerHTML=!anio?`${uno(x)?'Sería cerca de':'Serían cerca de'} <b>${nf(n)}</b> ${uno(x)?rub[2]:rub[1]} más por mes${m}.`:n?`Sería menos de 1 ${rub[2]} más por mes: cerca de <b>${nf(n)}</b> por año${m}.`:'Con estos números no llega a sumar 1 por año.';$('tapar').textContent=S.tapada?'Volver a abrirla':'Tapar la gotera';refresca()};
+  r.oninput=()=>{S.tapada=true;p()};
+  // mientras se escribe no se toca el texto; al salir del campo se ordena o se avisa
+  pl.oninput=()=>{S.plata=pesos(pl.value)||0;$('malo').hidden=true;p()};pl.onfocus=()=>{if(S.plata)pl.value=S.plata};pl.onblur=()=>{const mal=isNaN(pesos(pl.value));$('malo').hidden=!mal;if(!mal)pl.value=S.plata?nf(S.plata):''};
+  $('tapar').onclick=()=>{S.tapada=!S.tapada;p();if(innerWidth<=820&&S.tapada)scrollTo({top:0,behavior:quieto?'auto':'smooth'})};p()}};
 const hot=window.claude&&window.claude.hot;hot?.snapshot?.(()=>S);
-const arranca=d=>{if(d&&typeof d.q==='number')S={...ini(),...d};ir(S.q,false);requestAnimationFrame(cuadro)};
+const arranca=d=>{if(d&&typeof d.q==='number')S={...ini(),...d};ir(S.q,false);cancelAnimationFrame(raf);raf=requestAnimationFrame(cuadro)};
 hot?.ready?hot.ready(arranca):arranca(hot?.data);
 }
 </script>
