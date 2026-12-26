@@ -256,10 +256,12 @@ const resultado=()=>{const c=cuenta(),k=clasifica(),i=k.i,s=i<0,g=s?null:GO[i],v
   $('tapar').onclick=()=>{S.tapada=!S.tapada;p();if(innerWidth<=820&&S.tapada)scrollTo({top:0,behavior:quieto?'auto':'smooth'})};p()}};
 // Correo opcional. Va en un documento aparte (iframe sin etiquetas): lo que se escribe ahí no genera avisos en esta
 // página, no está en su contenido y se manda con el fetch de ese documento. Sale solo hacia Web3Forms, que nos lo reenvía.
+// Límite: es del mismo sitio, así que un script de esta página que entre a propósito podría leerlo.
+// En la web, si el navegador no da acceso al iframe, la sección no aparece y el juego sigue igual.
 // Un pedido por vez: mientras uno está en curso no se puede mandar otro ni empezar de nuevo.
 const ACEPTA='También quiero recibir consejos de Cifra para conseguir y atender mejor las consultas. Me puedo dar de baja cuando quiera.',ACEPTA_V='2026-12-26';
 let enCurso=false;
-const correo=(k,c)=>{const vacia=!c.N,m=$('mail'),D=m.contentDocument,w=D?m.contentWindow:window,tema=document.documentElement.dataset.theme;let raiz=D;const q=i=>raiz.getElementById(i);
+const correo=(k,c)=>{const vacia=!c.N,m=$('mail'),D=m.contentDocument;if(WEB&&!D)return m.parentNode.remove();const w=D?m.contentWindow:window,tema=document.documentElement.dataset.theme;let raiz=D;const q=i=>raiz.getElementById(i);
  const estilo=`<style>${document.querySelector('style').textContent}
 html,body{height:auto;min-height:0;overflow:hidden}body{padding:5px}.ca{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.45;cursor:pointer;margin:14px 0 0;max-width:56ch}.ca input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--rojo)}#co{font:500 17px Inter,sans-serif;width:100%;max-width:420px;min-height:50px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--alto);color:inherit}#co:focus{border-color:var(--tinta)}#co[aria-invalid=true]{border-color:var(--rojo)}#er{color:var(--rojo);margin:8px 0 0;font-weight:500}#er:empty{display:none}h3:focus{outline:0}button:disabled{opacity:.6;cursor:default}</style>`,cuerpo=`<div id="f"><h3>${vacia?'¿Te mandamos los mensajes por mail?':'¿Preferís pensarlo? Te lo mandamos por mail'}</h3><p>${vacia?'Tres mensajes para tener listos cuando empiecen a llegar consultas':'Tu resultado y los tres mensajes para copiar'}: para responder, para pasar precio y para hacer seguimiento. Te llega en un día hábil.</p>
  <label for="co">Tu correo</label><input id="co" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="er"><p id="er" role="alert"></p>
@@ -271,21 +273,22 @@ html,body{height:auto;min-height:0;overflow:hidden}body{padding:5px}.ca{display:
   new w.ResizeObserver(()=>{m.style.height=D.body.offsetHeight+'px'}).observe(D.body)}
  // solo en la vista previa: ahí el navegador puede no dar acceso al iframe
  else{const v=document.createElement('div');m.replaceWith(v);raiz=v.attachShadow({mode:'open'});raiz.innerHTML=estilo+cuerpo}
- // el mismo número en cada reintento: si llegan dos mails iguales, es un solo pedido
- const id=Array.from(crypto.getRandomValues(new Uint8Array(4)),x=>x.toString(16).padStart(2,'0')).join('');
+ // Un reintento sin cambios repite el pedido tal cual: mismo número, fecha, permiso y texto. Si cambió el correo o la
+ // casilla es otro pedido, con otro número, y avisa a cuál reemplaza por si el anterior llegó.
+ let ult=null;const previos=[],prepara=(t,si)=>{if(!ult||ult.t!==t||ult.si!==si){if(ult)previos.push(ult.id);const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');ult={id,t,si,d:pedido(w,k,c,t,si,id,previos)};if(q('bo').checked)ult.d.set('botcheck','on')}return ult.d};
  const co=q('co'),er=q('er'),en=q('en'),mal=(t,campo)=>{er.textContent=t;co.setAttribute('aria-invalid',!!campo);if(campo)co.focus()};
  const traba=t=>{enCurso=t;en.disabled=t;$('otra').disabled=t};
  co.oninput=()=>{if(er.textContent)mal('')};co.onkeydown=e=>{if(e.key==='Enter')en.click()};
  en.onclick=async()=>{if(enCurso)return;const t=co.value.trim().toLowerCase(),si=q('ac').checked;if(!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(t)||!co.validity.valid)return mal('Revisá el correo. Tiene que ser como nombre@ejemplo.com',true);
   mal('');const o=en.textContent,corte=new w.AbortController(),reloj=setTimeout(()=>corte.abort(),window.CIFRA_ESPERA||15000);traba(true);en.textContent='Enviando…';
-  try{if(WEB){const d=pedido(w,k,c,t,si,id);if(q('bo').checked)d.set('botcheck','on');const x=await w.fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:d,referrerPolicy:'origin',signal:corte.signal}),j=await x.json();if(!x.ok||j.success!==true)throw 0}
+  try{if(WEB){const x=await w.fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:prepara(t,si),referrerPolicy:'origin',signal:corte.signal}),j=await x.json();if(!x.ok||j.success!==true)throw 0}
    co.value='';q('f').hidden=true;q('lt').textContent=WEB?'Listo. Te lo mandamos en un día hábil.':'Vista previa: no se mandó nada.';q('ok').hidden=false;q('lt').focus();ev('gotera_mail',{resultado:k.id})}
-  catch(e){en.textContent=o;mal(corte.signal.aborted?'Está tardando y no sabemos si llegó. Podés mandarlo de nuevo: si llega dos veces, lo tomamos como un solo pedido.':'No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.')}
+  catch(e){en.textContent=o;mal(corte.signal.aborted?'Está tardando y no sabemos si llegó. Si lo mandás de nuevo, puede que nos llegue dos veces.':'No se pudo enviar. Probá de nuevo o escribinos por WhatsApp.')}
   clearTimeout(reloj);traba(false)}};
 // Lo que recibe Cifra: los datos y el mail ya redactado, para contestar con “Responder”. Nombres sin acentos: Web3Forms los rompe.
-const pedido=(w,k,c,m,si,id)=>{const d=new w.FormData(),p=(a,b)=>d.set(a,b),de=(q,x)=>aplica(q)?x+' de 10':'No aplica',u=new URLSearchParams(location.search).get('utm_source');
+const pedido=(w,k,c,m,si,id,previos)=>{const d=new w.FormData(),p=(a,b)=>d.set(a,b),de=(q,x)=>aplica(q)?x+' de 10':'No aplica',u=new URLSearchParams(location.search).get('utm_source');
  p('access_key',window.CIFRA_FORM);p('subject','La Gotera: mandar resultado'+(si?' (acepta consejos)':' (NO acepta consejos)'));p('from_name','La Gotera');p('email',m);
- p('Pedido',id+' · '+new Date().toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hourCycle:'h23'}));
+ p('Pedido',id+' · '+new Date().toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hourCycle:'h23'}));if(previos.length)p('Reemplaza al pedido',previos.join(', '));
  p('Acepta consejos por mail',si?`SI. Texto que acepto (version ${ACEPTA_V}): ${ACEPTA}`:'NO, mandar solo el resultado y no sumar a la lista');if(para)p('Empresa',para);p('Rubro',RUB[S.rub][0]);p('Invierte en publicidad',S.ads===0?'Si':'No');p('Resultado',k.id.replace('_',' '));
  p('Consultas por mes',total(c.N));p('Contesta a tiempo',de(2,S.a));p('Pasa precio o turno',de(3,S.b));p('Compran',de(4,S.c));p('Vuelve a escribir',de(5,S.f));p('Sabe de donde vienen',Q[6].o[S.src]);p('Origen',u||'Directo o sin dato');
  const tit=C.querySelector('h1').textContent,baja=C.querySelector('h1+p').textContent;
