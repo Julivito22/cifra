@@ -3,6 +3,7 @@
 La cabeza de medición se copia de google-ads/index.html, para que los
 identificadores de Google estén en un solo lugar. Uso:  python3 _fuente/build_gotera.py
 """
+import json
 import re
 from pathlib import Path
 
@@ -18,33 +19,48 @@ TIT = "La Gotera: encontrá dónde se te van las consultas | Cifra Growth"
 DES = "Ocho preguntas para dueños de empresas de servicios. Mirá en qué paso se pierden tus consultas y llevate un mensaje listo para arreglarlo. Sin mail ni registro."
 CORTO = "Antes de pagar más publicidad, encontrá tu gotera"
 
-# Antes de cargar Google se limpia la dirección: queda solo el origen de la visita (utm y clic de anuncio).
+# Antes de cargar Google se limpia la dirección. De los utm pasan solo los valores de esta lista;
+# cualquier otro parámetro o valor se descarta, porque podría traer un nombre o un teléfono.
+# Los identificadores de clic de anuncios también: hoy ningún anuncio lleva al juego.
+ORIGENES = {
+    "utm_source": ["directo", "recomendado", "aliado", "ig", "linkedin", "whatsapp", "mail"],
+    "utm_medium": ["whatsapp", "link", "social", "mail"],
+    "utm_campaign": ["gotera"],
+}
+# Páginas propias que pueden figurar como referente. Cualquier otra queda como la portada.
+PAGINAS = ["/", "/google-ads/", "/meta-ads/", "/gotera/", "/privacidad"]
 # El nombre de #para= se lee en el navegador y queda en el historial de esa pestaña, no en la dirección.
-# Si algo de esto falla, CIFRA_MEDIR queda en false y no se carga ninguna etiqueta de Google.
+# CIFRA_MEDIR queda en false, y no se carga ninguna etiqueta de Google, si falla la limpieza o si el
+# navegador bloquea sessionStorage (sin eso no se puede evitar contar dos veces).
 LIMPIEZA = """<script>
 window.CIFRA_WEB = true; window.CIFRA_MEDIR = false; window.CIFRA_PARA = '';
 (function(){
-  var SI = /^(utm_(source|medium|campaign|content|term|id)|gclid|gbraid|wbraid|gad_source|gad_campaignid|fbclid)$/, D = document;
+  var ORIGENES = @ORIGENES@, PAGINAS = @PAGINAS@, D = document;
+  var reemplazar = history.replaceState.bind(history); // el original, antes de que una etiqueta lo envuelva
   function limpiar(){
-    var u = new URL(location.href), q = new URLSearchParams(), nombre = '';
+    var u = new URL(location.href), q = [], nombre = '';
     try { nombre = new URLSearchParams(u.hash.slice(1)).get('para') || (history.state && history.state.para) || ''; } catch (e) {}
-    u.searchParams.forEach(function(v, k){ if (SI.test(k) && !/@|%40/.test(v) && !q.has(k)) q.set(k, v); });
-    var limpia = u.origin + u.pathname + (q.toString() ? '?' + q : '');
-    history.replaceState(nombre ? { para: nombre } : null, '', limpia);
+    for (var k in ORIGENES) { var v = u.searchParams.get(k); if (ORIGENES[k].indexOf(v) >= 0) q.push(k + '=' + v); }
+    var limpia = u.origin + u.pathname + (q.length ? '?' + q.join('&') : '');
+    reemplazar(nombre ? { para: nombre } : null, '', limpia);
     window.CIFRA_PARA = nombre;
     return limpia;
   }
   try {
     var limpia = limpiar(), ref = '';
-    if (D.referrer) { var o = new URL(D.referrer); ref = o.origin + (o.origin === location.origin ? o.pathname : '/'); }
+    if (D.referrer) { var o = new URL(D.referrer); ref = o.origin + (o.origin === location.origin && PAGINAS.indexOf(o.pathname) >= 0 ? o.pathname : '/'); }
     Object.defineProperty(D, 'referrer', { configurable: true, get: function(){ return ref; } });
+    // Si pegan un link personalizado con el juego ya abierto, se limpia y se vuelve a cargar.
+    // Ninguna etiqueta recibe estos avisos: traen la dirección sin limpiar.
+    addEventListener('popstate', function(e){ e.stopImmediatePropagation(); if (location.hash) { limpiar(); location.reload(); } }, true);
+    addEventListener('hashchange', function(e){ e.stopImmediatePropagation(); }, true);
+    sessionStorage.setItem('gotera_prueba', '1');
+    var guarda = sessionStorage.getItem('gotera_prueba') === '1'; sessionStorage.removeItem('gotera_prueba');
     window.CIFRA_PAGINA = { page_location: limpia, page_referrer: ref };
-    window.CIFRA_MEDIR = location.href === limpia && D.referrer === ref;
-    // si pegan un link personalizado con el juego ya abierto, se limpia antes de que Google lo vea
-    addEventListener('popstate', function(e){ if (location.hash) { e.stopImmediatePropagation(); limpiar(); location.reload(); } }, true);
+    window.CIFRA_MEDIR = guarda && location.href === limpia && D.referrer === ref;
   } catch (e) {}
 })();
-</script>"""
+</script>""".replace("@ORIGENES@", json.dumps(ORIGENES)).replace("@PAGINAS@", json.dumps(PAGINAS))
 
 cabeza = f"""{LIMPIEZA}
 <script>

@@ -70,7 +70,7 @@ footer{font-size:13.5px;color:var(--suave)}footer a{color:inherit}
 <noscript><p>Este juego necesita JavaScript. Si no podés activarlo, escribinos desde <a href="https://cifragrowth.com/">cifragrowth.com</a>.</p></noscript>
 </div>
 <div id="aviso" class="sr" role="status"></div>
-<footer>A Google le llegan tu visita, los botones que tocás y tres respuestas: rubro, si invertís y qué resultado te dio. Tus cantidades y tu plata no. Si abrís WhatsApp, el mensaje lleva tu resultado y lo mandás vos. <a href="https://cifragrowth.com/privacidad.html">Privacidad</a></footer>
+<footer>A Google le llegan tu visita, los botones que tocás, tu rubro, si invertís, qué resultado te dio, si hubo empate y si entraste con un link personalizado, sin el nombre. Tus cantidades y tu plata no. Si abrís WhatsApp, el mensaje lleva tu resultado y lo mandás vos. <a href="https://cifragrowth.com/privacidad.html">Privacidad</a></footer>
 </section>
 </main>
 <script>
@@ -78,9 +78,12 @@ footer{font-size:13.5px;color:var(--suave)}footer a{color:inherit}
 const $=i=>document.getElementById(i),SV=$('v'),C=$('cuerpo'),WEB=!!window.CIFRA_WEB;
 let quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const nf=n=>Math.round(n).toLocaleString('es-AR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-// Cada evento se cuenta una sola vez por visita, aunque se juegue de nuevo o se toque dos veces.
-let YA=[];try{YA=JSON.parse(sessionStorage.getItem('gotera_eventos'))||[]}catch(e){}
-const ev=(n,d)=>{if(typeof gtag!=='function'||YA.includes(n))return;YA.push(n);try{sessionStorage.setItem('gotera_eventos',JSON.stringify(YA))}catch(e){}gtag('event',n,d||{})};
+const PASOS=['respuesta','precio','seguimiento'];
+// Una visita = una pestaña abierta. Cada evento se cuenta una vez por visita, aunque se juegue de nuevo.
+// El resultado de la visita es el de la primera partida terminada, también para el clic en WhatsApp.
+const VIS={ya:[],res:''};try{const g=JSON.parse(sessionStorage.getItem('gotera_visita'));if(g&&Array.isArray(g.ya)){VIS.ya=g.ya.filter(x=>typeof x==='string');VIS.res=PASOS.concat('pocas_ventas','sano','sin_consultas').includes(g.res)?g.res:''}}catch(e){}
+const ev=(n,d={})=>{if(typeof gtag!=='function'||VIS.ya.includes(n))return;VIS.ya.push(n);if(n==='gotera_fin')VIS.res=d.resultado;else if('resultado'in d)d.resultado=VIS.res;
+ try{sessionStorage.setItem('gotera_visita',JSON.stringify(VIS))}catch(e){return}gtag('event',n,d)};
 // #para=Nombre personaliza la bienvenida. Va después del # para que el nombre no llegue al servidor.
 // Solo letras, números y signos comunes; máximo 40.
 let para='';try{para=(window.CIFRA_PARA??new URLSearchParams(location.hash.slice(1)).get('para')??'').replace(/[^\p{L}\p{N} .&'-]/gu,'').trim().slice(0,40)}catch(e){}
@@ -107,7 +110,6 @@ const cuenta=(s=S)=>{const N=NS[s.n],on=i=>s.q>=i,a=on(2)?s.a:10,b=on(3)?s.b:10,
  return{N,con,pre,com,cal,u,t:u[0]+u[1]+u[2],l:u.map(x=>x*N/1e4),v:com*N/1e4}};
 // Única clasificación: la usan la pantalla, el dibujo, el mensaje de WhatsApp y Analytics.
 // Menos de 15% perdido entre los tres pasos no se marca como gotera. Es un corte propio, no un promedio del mercado.
-const PASOS=['respuesta','precio','seguimiento'];
 const clasifica=(s=S)=>{const c=cuenta({...s,q:9}),m=Math.max(...c.u),par=[0,1,2].filter(k=>c.u[k]===m);
  if(!c.N)return{id:'sin_consultas',i:-1,par:[]};
  if(c.t<1500)return{id:s.c<=2?'pocas_ventas':'sano',i:-1,par:[]};
@@ -217,8 +219,9 @@ const pregunta=()=>{const q=Q[S.q];$('paso').textContent=`${S.q+1} de ${Q.length
  const sig=()=>{const n=salto(S.q,1);if(n===Q.length){const k=clasifica();ev('gotera_fin',{resultado:k.id,empate:k.par.length>1?'si':'no',invierte:S.ads===0?'si':'no',rubro:RUB[S.rub][0]})}ir(n)};
  if(q.o)C.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{S[q.k]=+b.dataset.i;C.querySelectorAll('.ops button').forEach(x=>x.setAttribute('aria-pressed',x===b));C.querySelectorAll('button').forEach(x=>x.disabled=true);refresca();setTimeout(sig,q.k==='src'&&!quieto?900:180)});
  else{const r=$('r-'+q.k),p=()=>{S[q.k]=+r.value;const v=q.k==='n'?NS[S.n]+(S.n===q.max?'+':''):S[q.k];$('nn').textContent=v;r.setAttribute('aria-valuetext',v+' '+q.u);r.style.setProperty('--v',S[q.k]/q.max*100+'%');refresca()};r.oninput=p;p();$('sig').onclick=sig}};
-// Acepta 1250, 1.250, 1.250,50 y $ 1.250. Los centavos se descartan. Devuelve NaN si no es un número.
-const pesos=t=>{t=String(t).replace(/[\s$]/g,'').replace(/[.,]$/,'');if(!t)return 0;if(!/^(\d{1,3}([.,]\d{3})+|\d+)([.,]\d{1,2})?$/.test(t))return NaN;const n=+t.replace(/[.,]\d{1,2}$/,'').replace(/\D/g,'');return n<1e11?n:NaN};
+// Pesos con formato local: 1250 | 1.250 | 1.250,50 | 10,5. Devuelve centavos, o NaN si no se entiende.
+const pesos=t=>{t=String(t).trim().replace(/^\$\s*/,'').replace(/[.,]$/,'');if(!t)return 0;const m=/^(\d+|\d{1,3}(?:\.\d{3})+)(?:,(\d{1,2}))?$/.exec(t)||/^(\d+)\.(\d{1,2})$/.exec(t);if(!m)return NaN;const n=+m[1].replace(/\./g,'')*100+ +(m[2]||'').padEnd(2,'0');return n<1e13?n:NaN};
+const plata=c=>(c/100).toLocaleString('es-AR',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
 const resultado=()=>{const c=cuenta(),k=clasifica(),i=k.i,s=i<0,g=s?null:GO[i],vacia=!c.N,pocos=k.id==='pocas_ventas',tot=c.l[0]+c.l[1]+c.l[2],venden=S.c?'compran pocos':'no te compran',rub=RUB[S.rub??1],inv=S.ads===0,par=k.par.slice(1).map(x=>GO[x].n);
  $('paso').textContent='Tu resultado';
  const pub=vacia?['¿Publicidad ahora? Primero, los números','Puede ser una forma de que empiecen a llegar consultas. Antes de poner plata, definí qué ofrecés, a quién y cuánto te deja cada venta.']
@@ -231,7 +234,7 @@ const resultado=()=>{const c=cuenta(),k=clasifica(),i=k.i,s=i<0,g=s?null:GO[i],v
  let h=`<h1 style="font-size:clamp(32px,3.7vw,50px)">${tit}</h1><p>${baja}</p>`;
  if(!vacia)h+=`<div style="margin-top:22px">${GO.map((x,n)=>`<div class="bar ${k.par.includes(n)?'x':''}"><span>${x.c}</span><b>${esc(corto(c.l[n]))}<small>${nf(c.u[n]/100)}%</small></b><div><i style="width:${c.u[n]/100}%"></i></div></div>`).join('')}<p class="s">Es una estimación redondeada sobre ${total(c.N)} consultas por mes, según tus respuestas.${S.n===NS.length-1?` Calculamos con ${nf(c.N)}: si te entran más, los porcentajes son los mismos.`:c.N<=10?' Con pocas consultas, una más o una menos cambia bastante el resultado.':''} Una consulta que se va no siempre era una venta.</p></div>`;
  if(!s)h+=`<div class="sec"><h3>¿Y si recuperás algunas?</h3><p class="s">Elegí cuántas de cada 10 terminarían comprando si tapás esta gotera. Es un supuesto tuyo, no una promesa.${c.v?` Para comparar: hoy ${uno(c.v)?'compra':'compran'} ${cuantas(c.v,'','').trim().toLowerCase()} de tus ${total(c.N)} consultas.`:''}</p><div class="num" style="margin-top:8px"><b id="rn" style="font-size:44px"></b><span>de cada 10</span></div><input type="range" id="rec" min="1" max="5" step="1" value="${S.rec}" aria-label="Cuántas recuperás de cada 10">
- <label for="plata">¿Qué margen te deja una venta, más o menos? <span class="s" style="font-weight:400">Opcional</span></label><div class="plata"><span>$</span><input id="plata" inputmode="decimal" autocomplete="off" maxlength="18" placeholder="0" aria-describedby="malo"></div><p class="s" id="malo" style="margin-top:6px" hidden>Escribí solo el número, en pesos. Por ejemplo: 25.000</p><p id="cuenta" aria-live="polite"></p><button class="g" id="tapar"></button></div>
+ <label for="plata">¿Qué margen te deja una venta, más o menos? <span class="s" style="font-weight:400">Opcional</span></label><div class="plata"><span>$</span><input id="plata" inputmode="decimal" autocomplete="off" maxlength="18" placeholder="0" aria-describedby="malo"></div><p class="s" id="malo" style="margin-top:6px" hidden>No entendimos el número. Escribilo en pesos, por ejemplo: 25.000 o 25.000,50</p><p id="cuenta" aria-live="polite"></p><button class="g" id="tapar"></button></div>
  <div class="sec"><h3>Para hacer esta semana, sin gastar</h3><p>${g.t}</p><div class="msj" id="msj">${esc(g.m)}</div><button class="g" id="cop">Copiar mensaje</button></div>`;
  if(S.src!==0)h+=`<div class="sec"><h3>${s?'Un ajuste para hacer esta semana':'Y una segunda, más silenciosa'}</h3><p>${S.src===1?'Sabés a medias':'No sabés'} de dónde viene cada cliente, así que no podés comparar qué te conviene pagar. Preguntá “¿cómo nos conociste?” en cada consulta y anotá la respuesta.</p></div>`;
  const bot=inv?'Pedí tu análisis sin cargo':'Coordinar una charla';
@@ -241,13 +244,13 @@ const resultado=()=>{const c=cuenta(),k=clasifica(),i=k.i,s=i<0,g=s?null:GO[i],v
  wa('wa',()=>`Hola, hice La Gotera de Cifra${para?' ('+para+')':''}. ${vacia?'Todavía no me llegan consultas':pocos?`Me dio que ${tot?'pierdo pocas':'no pierdo'} consultas pero ${S.c?'compran pocos':'no me compran'}: ${cuantas(c.v,'','').trim().toLowerCase()} de ${total(c.N)} por mes`:s?`Me dio que mi cañería ${tot?'pierde poco':'está sana'}, con ${total(c.N)} consultas por mes`:`Mi gotera más grande está en ${g.n}${par.length?` (pareja con ${lista(par)})`:''}: de ${total(c.N)} consultas por mes, ${cuantas(c.l[i],'','').trim().toLowerCase()} se me ${uno(c.l[i])?'va':'van'} ahí`}. ${inv?'Ya invierto en publicidad y quiero pedir el análisis sin cargo.':'Todavía no invierto en publicidad y quiero coordinar una charla.'}`,k.id);
  copiar('pasar',()=>'https://cifragrowth.com/gotera/?utm_source=recomendado&utm_medium=link&utm_campaign=gotera',()=>ev('gotera_compartir'));
  $('otra').onclick=()=>{S=ini();ir(-1)};
- if(!s){copiar('cop',()=>g.m,()=>ev('gotera_copiar_mensaje',{resultado:k.id}));const r=$('rec'),pl=$('plata');pl.value=S.plata?nf(S.plata):'';
+ if(!s){copiar('cop',()=>g.m,()=>ev('gotera_copiar_mensaje',{resultado:k.id}));const r=$('rec'),pl=$('plata');pl.value=S.plata?plata(S.plata):'';
   const p=()=>{S.rec=+r.value;$('rn').textContent=S.rec;r.setAttribute('aria-valuetext',S.rec+' de cada 10');r.style.setProperty('--v',(S.rec-1)/4*100+'%');
-   const x=recup(c,i),v=S.plata,anio=x<1,n=Math.round(anio?x*12:x),m=v?`, con un margen estimado de <b>$\u00a0${nf(n*v)}</b>${anio?' al año':''}`:'';
+   const x=recup(c,i),v=S.plata,anio=x<1,n=Math.round(anio?x*12:x),m=v?`, con un margen estimado de <b>$\u00a0${plata(n*v)}</b>${anio?' al año':''}`:'';
    $('cuenta').innerHTML=!anio?`${uno(x)?'Sería cerca de':'Serían cerca de'} <b>${nf(n)}</b> ${uno(x)?rub[2]:rub[1]} más por mes${m}.`:n?`Sería menos de 1 ${rub[2]} más por mes: cerca de <b>${nf(n)}</b> por año${m}.`:'Con estos números no llega a sumar 1 por año.';$('tapar').textContent=S.tapada?'Volver a abrirla':'Tapar la gotera';refresca()};
   r.oninput=()=>{S.tapada=true;p()};
   // mientras se escribe no se toca el texto; al salir del campo se ordena o se avisa
-  pl.oninput=()=>{S.plata=pesos(pl.value)||0;$('malo').hidden=true;p()};pl.onfocus=()=>{if(S.plata)pl.value=S.plata};pl.onblur=()=>{const mal=isNaN(pesos(pl.value));$('malo').hidden=!mal;if(!mal)pl.value=S.plata?nf(S.plata):''};
+  pl.oninput=()=>{S.plata=pesos(pl.value)||0;$('malo').hidden=true;p()};pl.onfocus=()=>{if(S.plata)pl.value=plata(S.plata).replace(/\./g,'')};pl.onblur=()=>{const mal=isNaN(pesos(pl.value));$('malo').hidden=!mal;if(!mal)pl.value=S.plata?plata(S.plata):''};
   $('tapar').onclick=()=>{S.tapada=!S.tapada;p();if(innerWidth<=820&&S.tapada)scrollTo({top:0,behavior:quieto?'auto':'smooth'})};p()}};
 const hot=window.claude&&window.claude.hot;hot?.snapshot?.(()=>S);
 const arranca=d=>{if(d&&typeof d.q==='number')S={...ini(),...d};ir(S.q,false);cancelAnimationFrame(raf);raf=requestAnimationFrame(cuadro)};
