@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La Gotera: encontrá dónde se te van las consultas | Cifra Growth</title>
+<script>
+(function(){try{
+  var u = new URL(location.href), p = u.searchParams.get('para');
+  if (p){ sessionStorage.setItem('gotera_para', p); u.searchParams.delete('para'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+  window.CIFRA_PARA = p || sessionStorage.getItem('gotera_para') || '';
+}catch(e){}})();
+</script>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -107,7 +114,7 @@ const $=i=>document.getElementById(i),SV=$('v'),C=$('cuerpo'),quieto=matchMedia(
 const nf=n=>Math.round(n).toLocaleString('es-AR'),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ev=(n,d)=>{try{typeof gtag==='function'&&gtag('event',n,d||{})}catch(e){}};
 // ?para=Nombre personaliza la bienvenida. Solo letras, números y signos comunes; máximo 40.
-let para='';try{para=(new URLSearchParams(location.search).get('para')||'').replace(/[^\p{L}\p{N} .&'-]/gu,'').trim().slice(0,40)}catch(e){}
+let para='';try{para=(window.CIFRA_PARA||new URLSearchParams(location.search).get('para')||'').replace(/[^\p{L}\p{N} .&'-]/gu,'').trim().slice(0,40)}catch(e){}
 
 /* ---------- datos ---------- */
 const RUB=[['Salud o estética','pacientes','paciente'],['Hogar, obra o reparaciones','clientes','cliente'],['Cursos o educación','alumnos','alumno'],['Servicios profesionales','clientes','cliente'],['Otro servicio','clientes','cliente']];

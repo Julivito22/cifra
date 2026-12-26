@@ -19,7 +19,17 @@ TIT = "La Gotera: encontrá dónde se te van las consultas | Cifra Growth"
 DES = "Ocho preguntas para dueños de empresas de servicios. Mirá en qué paso se pierden tus consultas y llevate un mensaje listo para arreglarlo. Sin mail ni registro."
 CORTO = "Antes de pagar más publicidad, encontrá tu gotera"
 
-cabeza = f"""{gtm}
+# El nombre de ?para= se saca de la dirección antes de cargar Google, para que no llegue a Analytics.
+PARA = """<script>
+(function(){try{
+  var u = new URL(location.href), p = u.searchParams.get('para');
+  if (p){ sessionStorage.setItem('gotera_para', p); u.searchParams.delete('para'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+  window.CIFRA_PARA = p || sessionStorage.getItem('gotera_para') || '';
+}catch(e){}})();
+</script>"""
+
+cabeza = f"""{PARA}
+{gtm}
 <script>
 window.CIFRA_TRACKING = {{ ADS_ID: '{ids["ADS_ID"]}', ADS_LABEL_WA: '{ids["ADS_LABEL_WA"]}', GA4_ID: '{ids["GA4_ID"]}' }};
 window.dataLayer = window.dataLayer || [];
