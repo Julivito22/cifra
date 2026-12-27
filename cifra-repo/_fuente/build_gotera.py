@@ -18,7 +18,7 @@ formulario = re.search(r'name="access_key"[^>]*value="([^"]+)"', lp).group(1)
 
 URL = "https://cifragrowth.com/gotera/"
 TIT = "La Gotera: encontrá dónde se te van las consultas | Cifra Growth"
-DES = "Ocho preguntas para dueños de empresas de servicios. Mirá en qué paso se pierden tus consultas y llevate un mensaje listo para arreglarlo. Ves el resultado sin dejar ningún dato."
+DES = "Ocho preguntas para dueños de empresas de servicios. Mirá en qué paso se pierden tus consultas y llevate un mensaje listo para arreglarlo. Ves el resultado sin dejar tu correo ni tu WhatsApp."
 CORTO = "Antes de pagar más publicidad, encontrá tu gotera"
 
 # Antes de cargar Google se limpia la dirección. De los utm pasan solo los valores de esta lista;

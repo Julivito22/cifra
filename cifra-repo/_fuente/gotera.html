@@ -208,7 +208,7 @@ const copiar=(id,tx,listo)=>$(id).addEventListener('click',async e=>{const b=e.c
 const aplica=q=>{const c=cuenta({...S,q:9});return!(q>1&&q<6&&!c.N||q===3&&!c.con||q===4&&!c.pre||q===5&&!c.cal)};
 const salto=(q,d)=>{do q+=d;while(q>=0&&q<Q.length&&!aplica(q));return q};
 const ir=(q,foco=true)=>{S.q=q;$('todo').classList.toggle('fin',q>=Q.length);if(q<0)portada();else if(q<Q.length)pregunta();else resultado();refresca();if(foco){scrollTo(0,0);const t=C.querySelector('h1,h2');t.tabIndex=-1;t.focus({preventScroll:true})}};
-const portada=()=>{$('paso').textContent='';C.innerHTML=`${para?`<p class="s" id="hola"></p>`:''}<h1>Antes de pagar más publicidad, encontrá tu gotera</h1><p>El agua son las consultas que te llegan. Contestá ocho preguntas y Punto te muestra en qué paso se te están yendo.</p><div class="fila"><button class="p" id="ya">Buscar mi gotera</button></div><p class="s" style="margin-top:16px">Ves tu resultado sin dejar ningún dato.</p>`;
+const portada=()=>{$('paso').textContent='';C.innerHTML=`${para?`<p class="s" id="hola"></p>`:''}<h1>Antes de pagar más publicidad, encontrá tu gotera</h1><p>El agua son las consultas que te llegan. Contestá ocho preguntas y Punto te muestra en qué paso se te están yendo.</p><div class="fila"><button class="p" id="ya">Buscar mi gotera</button></div><p class="s" style="margin-top:16px">Ves tu resultado sin dejar tu correo ni tu WhatsApp.</p>`;
  if(para)$('hola').textContent='Preparado para '+para;$('ya').onclick=()=>{ev('gotera_inicio',{personalizado:para?'si':'no'});ir(0)}};
 const pregunta=()=>{const q=Q[S.q];$('paso').textContent=`${S.q+1} de ${Q.length}`;
  let h=`<h2 id="tq2">${q.t}</h2>${q.h?`<p class="s">${q.h}</p>`:''}`;
