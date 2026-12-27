@@ -44,6 +44,17 @@ async def main():
         ov=await pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
         chk(ov<=0, f'{esq}: sin desborde a {w}px ({ov})')
       await pg.close()
+    # Desarrollo y La Gotera: enlaces, aviso de idioma fuera del español, y sin calculadora
+    pg=await (await b.new_context(viewport={'width':390,'height':844})).new_page()
+    await pg.goto('http://127.0.0.1:8899/index.html',wait_until='load'); await pg.wait_for_timeout(1500)
+    for donde,sel,dest in (('tarjeta','.serv-ir','/desarrollo/'),('pie','footer a[href="/desarrollo/"]','/desarrollo/'),('juego','.got-btn','/gotera/')):
+      chk(await pg.is_visible(sel) and await pg.get_attribute(sel,'href')==dest, f'celular: {donde} lleva a {dest}')
+    chk(await pg.locator('#calculadora').count()==0, 'la home ya no tiene calculadora')
+    for idi,aviso in (('en','in Spanish'),('pt','em espanhol'),('it','in spagnolo'),('fr','en espagnol')):
+      await pg.click(f'#idiomas button[data-idioma="{idi}"]'); await pg.wait_for_timeout(300)
+      tx=await pg.evaluate("['.serv-ir','footer a[href=\"/desarrollo/\"]','.got-texto p'].map(s=>document.querySelector(s).textContent)")
+      chk(all(aviso in x or aviso.split()[-1] in x for x in tx), f'{idi}: avisa que es en español {tx}')
+    await pg.close()
     # idiomas
     pg=await (await b.new_context(viewport={'width':1440,'height':900})).new_page()
     await pg.goto('http://127.0.0.1:8899/index.html',wait_until='load'); await pg.wait_for_timeout(2200)
