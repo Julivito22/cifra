@@ -27,7 +27,7 @@ async def main():
         foot:[...document.querySelectorAll('footer a')].map(a=>a.getAttribute('href')).filter(h=>h&&h.includes('-ads'))})""")
       chk(d['nav']==['#experiencia','#metodo'], f'{esq}: menu {d["nav"]}')
       chk(d['trig'] and d['exp']=='false' and d['menuVis']=='hidden', f'{esq}: el desplegable arranca cerrado ({d["exp"]}, {d["menuVis"]})')
-      chk(d['menu']==['/google-ads/','/meta-ads/','#servicios'], f'{esq}: opciones del desplegable {d["menu"]}')
+      chk(d['menu']==['/google-ads/','/meta-ads/','/desarrollo/','#servicios'], f'{esq}: opciones del desplegable {d["menu"]}')
       chk(d['lp']==0, f'{esq}: el bloque "Páginas por servicio" ya no está ({d["lp"]})')
       chk([c[0] for c in d['cards']]==['/google-ads/','/meta-ads/'], f'{esq}: las dos tarjetas del carrusel linkean {[c[0] for c in d["cards"]]}')
       chk(all(c[1]>0 and c[2]>=20 and c[4] and c[5] for c in d['cards']), f'{esq}: con logo, aria y flechita {d["cards"]}')
@@ -79,7 +79,7 @@ async def main():
     await pg.screenshot(path=f'{OUT}menu-dark.png')
     # los logos cargan
     lg=await pg.evaluate("[...document.querySelectorAll('#menu-serv .menu-punto')].map(i=>[Math.round(i.getBoundingClientRect().height),getComputedStyle(i).backgroundColor])")
-    chk(len(lg)==2 and all(x[0]>=9 for x in lg) and lg[0][1]!=lg[1][1], f'cada opcion con el punto de su marca {lg}')
+    chk(len(lg)==3 and all(x[0]>=9 for x in lg) and len({x[1] for x in lg})==3, f'cada opcion con el punto de su marca {lg}')
     # clickeable de verdad (no queda tapado)
     enc=await pg.evaluate("""()=>{const a=document.querySelector('#menu-serv .menu-item');const r=a.getBoundingClientRect();
       const e=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return !!(e&&e.closest('.menu-item'))}""")
